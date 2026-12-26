@@ -4,7 +4,7 @@ Unreal Engine を使う中高生向け3Dゲーム制作体験の生徒用ペー�
 
 ## まず試す
 
-docs/index.html をダブルクリックする。画像、フォント、JavaScript、スタイルは埋め込み済み。インターネットに接続しない教室でもこの1ファイルで使える。リポジトリ直下の index.html は開発用。
+教室のPCでは、`docs/index.html` をダブルクリックしてブラウザで開きます。画像、フォント、JavaScript、スタイルが入っているので、この1ファイルをコピーすればオフラインでも使えます。公開後は [GitHub Pages](https://cit-1-iroha.github.io/cube-quest-1/) からも開けます。
 
 - 「ミッション開始」で01へ。一覧と上の番号から任意の手順に直接移動できる。
 - 授業中はページの末尾に #mission-7 を付けたURLで07に直接入れる。#missions は一覧。
@@ -15,15 +15,11 @@ docs/index.html をダブルクリックする。画像、フォント、JavaScr
 
 Third Person を土台にし、ひな形の移動とジャンプを残す。03にある制作中のゲーム画面は参考例。マップには敵をまだ置かない。07で初めてプレイヤーのグラフを開き、右ボタンから文字表示につなぐ。08以降で発射、寿命、炎、命中判定、追跡の順に進める。各図は説明用のループアニメーションです。UEプロジェクト本体は別途用意する。詳しい準備手順は TEACHER.md を参照。
 
-## Windows で GitHub Desktop を使う
+## GitHub Pages で公開する
 
-1. アプリの File → Options → Accounts でアカウントが cit-1-iroha であることを確認する。
-2. 配置した cube-quest フォルダを GitHub Desktop にドラッグ、または File → Add local repository で選択する。新規リポジトリの作成操作は不要。
-3. Publish repository で所有者 cit-1-iroha、名前 cube-quest を選ぶ。公開リポジトリとしてよければ Keep this code private を外す。非公開リポジトリで Pages を利用する場合は契約条件を確認する。既に同名のリポジトリが存在する場合は上書きしない。
-4. GitHub 上の Settings → Pages → Build and deployment → Source に GitHub Actions を指定する。
-5. 初回は Actions → Publish Cube Quest → Run workflow で main を選んで実行。自動実行済みで成功なら再実行不要。deploy のURLを開き、トップと #mission-7 の両方で読み込めることを確認する。
-
-公開先候補は https://cit-1-iroha.github.io/cube-quest/ 。公開の完了は Actions の結果と実際の表示で確認する。別の所有者や別名のリポジトリでは公開ジョブが動かないようにしている。
+1. `cit-1-iroha/cube-quest-1` の Settings → Pages → Build and deployment → Source で GitHub Actions を選びます。
+2. `main` に変更をプッシュすると、Publish Cube Quest がソースをテストしてビルドし、生成した `docs` を公開します。手動で実行するときは Actions → Publish Cube Quest → Run workflow で `main` を選びます。
+3. deploy が成功したら、表示された公開URLでトップを開きます。URLの末尾に `#mission-7` を付けると、ミッション07が直接表示されます。
 
 ## 独自サブドメイン
 
@@ -31,7 +27,7 @@ Third Person を土台にし、ひな形の移動とジャンプを残す。03�
 
 ## 今後、ChatGPTから編集するとき
 
-GitHub連携で対象リポジトリへのアクセスを有効にする。依頼例は「cit-1-iroha/cube-quest のミッション07に接続前後の画像を加えて。スマホでも確認し、変更をプルリクエストにまとめて」。main に取り込むと、設定済みの Actions が最新版をビルドし、公開する。Windowsでは次の作業前に Fetch origin → Pull origin を実行する。
+GitHub連携で対象リポジトリへのアクセスを有効にします。依頼例は「cit-1-iroha/cube-quest-1 のミッション07に接続前後の画像を加えて。スマホでも確認し、変更をプルリクエストにまとめて」です。`main` に取り込むと、設定済みの Actions が最新版をビルドして公開します。GitHub Desktop を使う場合は、次の作業前に Fetch origin → Pull origin を実行します。
 
 | 変更内容 | 編集先 |
 | --- | --- |
