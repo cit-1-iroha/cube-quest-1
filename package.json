@@ -1,0 +1,29 @@
+{
+  "name": "cube-quest",
+  "version": "3.0.0",
+  "description": "Unreal Engine / 3Dゲーム制作体験授業",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/verify.mjs",
+    "preview": "vite preview",
+    "test": "node --test scripts/test.mjs"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@lucide/vue": "^1.96.0",
+    "animejs": "^4.5.0",
+    "canvas-confetti": "^1.9.4",
+    "gsap": "^3.15.1",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "prettier": "^3.10.3",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true
+}
