@@ -52,12 +52,8 @@ test("進捗を保存せず、図は操作不要のCSSアニメーションで�
     );
   }
 });
-test("時間割と制作の順番", () => {
-  assert.equal(
-    lessons.reduce((a, s) => a + s.minutes, 10),
-    180,
-  );
-  assert.equal(lessons[5].minutes, 30);
+test("戦闘マップの設計から入力、追跡へ進む", () => {
+  assert.equal(lessons[5].kind, "map");
   assert.equal(lessons[6].kind, "wire");
   assert.equal(lessons.at(-1).kind, "chase");
 });

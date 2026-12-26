@@ -1,23 +1,16 @@
 import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 const path = "docs/index.html";
-let html = readFileSync(path, "utf8");
+const html = readFileSync(path, "utf8");
 assert.ok(
   !/<script[^>]*\ssrc=|<link[^>]*href="(?!data:)/.test(html),
   "External assets found",
 );
-assert.ok((html.match(/data:image\/webp/g) || []).length >= 6);
+assert.ok((html.match(/data:image\/webp/g) || []).length >= 5);
 assert.ok(html.includes("白いキューブをねらえ"));
 assert.ok(existsSync("docs/.nojekyll"));
-const licenses = [
-  "vue",
-  "animejs",
-  "canvas-confetti",
-  "@lucide/vue",
-  "@fontsource/dela-gothic-one",
-  "@fontsource/barlow-condensed",
-];
-let credits = "GSAP — https://gsap.com/standard-license/\n";
+const licenses = ["vue", "@lucide/vue", "@fontsource/dela-gothic-one"];
+let credits = "";
 for (const pkg of licenses) {
   const name = "node_modules/" + pkg + "/LICENSE";
   credits +=

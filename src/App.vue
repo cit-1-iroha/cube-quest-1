@@ -12,19 +12,12 @@ import {
   X,
   Grid2X2,
   ChevronDown,
-  Trophy,
-  Gamepad2,
-  Crosshair,
   Maximize2,
   Minimize2,
   HelpCircle,
-  Flag,
   Keyboard,
   ChevronsRight,
 } from "@lucide/vue";
-import { animate, stagger } from "animejs";
-import { gsap } from "gsap";
-import confetti from "canvas-confetti";
 import lessons from "./lessons.json";
 import { images } from "./images";
 import { parseRoute, number } from "./state";
@@ -38,12 +31,7 @@ const full = ref(Boolean(document.fullscreenElement)),
   canFull = !!document.fullscreenEnabled;
 const guide = ref(),
   zoom = ref();
-const hero = ref(),
-  wrap = ref();
-let entry = [],
-  loop,
-  transition,
-  navCount = 0;
+const wrap = ref();
 function setFull() {
   full.value = !!document.fullscreenElement;
 }
@@ -55,42 +43,7 @@ async function fullscreen() {
     feedback.value = "全画面に切り替えられませんでした。";
   }
 }
-function celebrate() {
-  if (!motion.value) return;
-  confetti({
-    particleCount: 75,
-    origin: { x: 0.5, y: 0.63 },
-    spread: 90,
-    colors: ["#ffe533", "#19e0bf", "#1064ff", "#ff5f32", "#f7f9ff"],
-    ticks: 115,
-    disableForReducedMotion: true,
-  });
-}
-function updateMotion() {
-  entry.forEach((a) => a.complete());
-  entry = [];
-  loop?.kill();
-  transition?.kill();
-  if (!motion.value) {
-    confetti.reset();
-    return;
-  }
-  if (hero.value) {
-    loop = gsap.to(hero.value.querySelectorAll(".shard"), {
-      y: -12,
-      x: 6,
-      rotation: "+=8",
-      duration: 2.6,
-      ease: "sine.inOut",
-      repeat: -1,
-      yoyo: true,
-      stagger: 0.37,
-    });
-  }
-}
 async function route() {
-  const run = ++navCount;
-
   const old = page.value;
   page.value = parseRoute(location.hash, lessons);
 
@@ -98,81 +51,36 @@ async function route() {
   if (guide.value?.open) guide.value.close();
   if (zoom.value?.open) zoom.value.close();
   await nextTick();
-  if (run !== navCount) return;
-  updateMotion();
   const map = location.hash === "#missions";
   if (map)
     document.getElementById("missions")?.scrollIntoView({
       behavior: old === "home" && motion.value ? "smooth" : "instant",
     });
   else window.scrollTo({ top: 0, behavior: "instant" });
-  if (!map && run > 1) wrap.value?.focus({ preventScroll: true });
-  if (motion.value) {
-    if (!map) {
-      const items = wrap.value.querySelectorAll(".enter");
-      if (items.length)
-        entry.push(
-          animate(items, {
-            translateY: [19, 0],
-            opacity: [0.2, 1],
-            duration: 510,
-            delay: stagger(75),
-            ease: "out(3)",
-          }),
-        );
-    }
-    if (page.value === "clear") celebrate();
-  }
-}
-function parallax(e) {
-  if (!motion.value || !hero.value || e.pointerType !== "mouse") return;
-  const rect = hero.value.getBoundingClientRect();
-  transition = gsap.to(hero.value.querySelector(".beam"), {
-    x: (e.clientX / rect.width - 0.5) * 14,
-    y: ((e.clientY - rect.top) / rect.height - 0.5) * 14,
-    duration: 0.55,
-    overwrite: true,
-  });
-}
-function toggleMotion() {
-  motion.value = !motion.value;
-
-  updateMotion();
+  if (!map) wrap.value?.focus({ preventScroll: true });
 }
 function reduced(e) {
-  if (e.matches) {
-    motion.value = false;
-    updateMotion();
-  }
+  motion.value = !e.matches;
 }
 onMounted(() => {
   window.addEventListener("hashchange", route);
   document.addEventListener("fullscreenchange", setFull);
   noMotion.addEventListener("change", reduced);
-  route();
+  if (location.hash === "#missions") route();
 });
 onBeforeUnmount(() => {
   window.removeEventListener("hashchange", route);
   document.removeEventListener("fullscreenchange", setFull);
   noMotion.removeEventListener("change", reduced);
-  loop?.kill();
-  transition?.kill();
-  entry.forEach((a) => a.cancel());
 });
 </script>
 <template>
   <div class="shell" :class="{ still: !motion }">
     <header>
       <div class="nav">
-        <a class="brand" href="#top" aria-label="CUBE QUEST トップ"
-          ><span><Box :size="29" stroke-width="2.5" /></span>CUBE<span class="q"
-            >QUEST!</span
-          ></a
-        >
+        <a class="brand" href="#top"><Box />アクションゲーム制作</a>
         <nav>
-          <a href="#missions" aria-label="ミッション一覧"
-            ><Grid2X2 />ミッション一覧</a
-          >
+          <a href="#missions" aria-label="章一覧"><Grid2X2 />章一覧</a>
           <button aria-label="操作ガイド" @click="guide.showModal()">
             <BookOpen />操作ガイド
           </button>
@@ -181,7 +89,7 @@ onBeforeUnmount(() => {
             class="icon"
             :title="motion ? '動きを止める' : '動きを再開'"
             :aria-label="motion ? '動きを止める' : '動きを再開'"
-            @click="toggleMotion"
+            @click="motion = !motion"
           >
             <Pause v-if="motion" fill="currentColor" /><Play
               v-else
@@ -201,60 +109,28 @@ onBeforeUnmount(() => {
     </header>
     <main ref="wrap" tabindex="-1">
       <div v-if="page === 'home'">
-        <section ref="hero" class="hero" @pointermove="parallax">
+        <section class="hero">
           <div class="art">
             <img
               :src="images.hero"
               alt="緑の足場に立つキャラクターの攻撃が白いキューブに命中！"
               fetchpriority="high"
             />
-            <div class="beam">
-              <i
-                v-for="i in 12"
-                :key="i"
-                :style="{ '--r': i * 30 + 'deg', '--t': (i % 3) * 0.17 + 's' }"
-              ></i>
-            </div>
-            <b class="hit" aria-hidden="true">HIT!</b>
           </div>
           <div class="ink"></div>
           <div class="dots"></div>
-          <div class="shard s1"></div>
-          <div class="shard s2"></div>
-          <div class="shard s3"></div>
           <div class="intro">
-            <div class="tag enter">
-              <Gamepad2 />Unreal Engine <span>ゲーム制作体験</span>
-            </div>
-            <h1 class="enter">
+            <h1>
               <span>白いキューブを</span><strong>ねらえ<span>！</span></strong>
             </h1>
-            <p class="enter">
-              自分のマップに、道と足場を作ります。<br />最後に、追跡する敵を炎で倒します。
-            </p>
-            <a class="cta enter" href="#mission-1"
-              ><Play fill="currentColor" />ミッション開始<ChevronsRight
+            <p>岩の脇から炎を放ち、<br />追ってくる敵を倒します。</p>
+            <a class="cta" href="#mission-1"
+              ><Play fill="currentColor" />第1章を開く<ChevronsRight
             /></a>
           </div>
         </section>
-        <div class="ticker" aria-hidden="true">
-          <div>
-            <span v-for="i in 8" :key="i"
-              ><Box /> CUBE QUEST! <span class="slash">///</span> UNREAL ENGINE
-              <Crosshair /> GAME WORKSHOP <span class="slash">///</span></span
-            >
-          </div>
-        </div>
         <section id="missions" class="map content">
-          <div class="sectionHead">
-            <div>
-              <div class="eyebrow"><i></i> MISSION SELECT</div>
-              <h2>ミッション一覧</h2>
-            </div>
-            <span class="duration"
-              >全12章　／　180分（休憩10分を含みます）</span
-            >
-          </div>
+          <h2>章一覧</h2>
           <div class="cards">
             <a
               class="card"
@@ -262,9 +138,9 @@ onBeforeUnmount(() => {
               :key="s.id"
               :href="'#mission-' + s.id"
             >
-              <div class="thumb" :class="'m' + s.id">
+              <div class="thumb">
                 <img v-if="s.picture" :src="images[s.picture]" :alt="s.alt" />
-                <MotionPlate v-else :item="s" mini /><em>{{ number(s.id) }}</em>
+                <MotionPlate v-else :item="s" /><em>{{ number(s.id) }}</em>
               </div>
               <div class="caption">
                 <b>{{ s.name }}</b><ArrowUpRight /></div
@@ -287,26 +163,14 @@ onBeforeUnmount(() => {
             >
           </div>
         </div>
-        <div class="lessonTitle enter">
-          <div class="eyebrow">
-            <i></i>MISSION {{ number(page) }} / {{ number(lessons.length)
-            }}<span class="phase"
-              >{{
-                page <= 2
-                  ? "ゲームの土台"
-                  : page <= 6
-                    ? "マップ制作"
-                    : page <= 10
-                      ? "弾と炎"
-                      : "敵と追跡"
-              }}　約{{ current.minutes }}分</span
-            >
-          </div>
-          <h2>{{ current.title }}</h2>
+        <div class="lessonTitle">
+          <h2>
+            <span>第{{ page }}章</span> {{ current.title }}
+          </h2>
           <p>{{ current.intro }}</p>
         </div>
         <div class="spread">
-          <aside class="enter">
+          <aside>
             <figure>
               <MotionPlate :item="current" />
               <figcaption>{{ current.caption }}</figcaption>
@@ -331,33 +195,16 @@ onBeforeUnmount(() => {
               /><Maximize2 />
             </button>
           </aside>
-          <article class="enter">
-            <h3>
-              <Flag />{{
-                page === 1
-                  ? "ゲームエンジンと Blueprint"
-                  : page === 5
-                    ? "コリジョンの実演と検証"
-                    : "制作手順"
-              }}
-            </h3>
+          <article>
+            <h3>{{ page === 1 ? "処理の設計" : "手順" }}</h3>
             <ol>
-              <li v-for="(step, i) in current.steps" :key="i">
-                <b>{{ i + 1 }}</b>
-                <div>
-                  {{ step }}
-                </div>
-              </li>
+              <li v-for="step in current.steps" :key="step">{{ step }}</li>
             </ol>
             <div class="check">
               <Check /><span>{{ current.check }}</span>
             </div>
             <details>
-              <summary>
-                <HelpCircle />{{
-                  page === 1 ? "ジャンプの頂点と着地の違い" : "確認のポイント"
-                }}<ChevronDown />
-              </summary>
+              <summary><HelpCircle />確認のポイント<ChevronDown /></summary>
               <p>{{ current.help }}</p>
             </details>
             <div class="actions">
@@ -369,40 +216,36 @@ onBeforeUnmount(() => {
                 :href="
                   page === lessons.length ? '#clear' : '#mission-' + (page + 1)
                 "
-                >{{ page === lessons.length ? "制作を終了" : "次のミッション"
+                >{{ page === lessons.length ? "振り返りへ" : "次の章へ"
                 }}<ArrowRight
               /></a>
             </div>
           </article>
         </div>
       </section>
-      <section v-else class="end content enter">
-        <Trophy :size="106" />
-        <div class="eyebrow">CUBE QUEST!</div>
-        <h2>ゲーム制作の完了です</h2>
+      <section v-else class="end content">
+        <h2>戦闘テストの振り返り</h2>
         <p>
-          ステージの設計から、弾の生成、衝突の判定、敵の追跡までを一つのゲームに組み込みました。
+          敵の接近に対して、どの位置からなら炎を当てられましたか。<br />岩の幅、弾の速さ、敵の速さから一つを選び、変更前後の違いを説明します。
         </p>
-        <a class="cta" href="#missions"><Grid2X2 />ミッション一覧へ</a>
+        <a class="cta" href="#missions"><Grid2X2 />章一覧へ</a>
       </section>
       <p role="status" class="notice" v-if="feedback">{{ feedback }}</p>
     </main>
-    <footer>
-      <a href="#top"><Box /> CUBE QUEST!</a><span>3D GAME WORKSHOP</span>
-    </footer>
+
     <dialog ref="guide" @click.self="guide.close()">
       <div class="pop">
         <button aria-label="閉じる" class="close" @click="guide.close()">
           <X />
         </button>
-        <h3><Keyboard />Unreal Engine 操作ガイド</h3>
+        <h3><Keyboard />操作ガイド</h3>
         <h4>プレイ中の操作</h4>
         <p>
           <kbd>W A S D</kbd> 移動　<kbd>Space</kbd> ジャンプ　<kbd>Esc</kbd>
           停止
         </p>
         <p>
-          マウスでカメラの向きを変えます。ミッション08以降は右クリックで弾を発射します。
+          マウスでカメラの向きを変えます。第8章以降は右クリックで弾を発射します。
         </p>
         <h4>レベルの編集</h4>
         <p><kbd>W</kbd> 移動　<kbd>E</kbd> 回転　<kbd>R</kbd> 拡大縮小</p>

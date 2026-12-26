@@ -1,29 +1,31 @@
 <script setup>
-defineProps({ item: Object, mini: Boolean });
+defineProps({ item: Object });
 </script>
 <template>
-  <div class="plate" :class="[item.kind, { mini }]" aria-hidden="true">
+  <div class="plate" :class="item.kind" aria-hidden="true">
     <div class="scene">
       <template v-if="item.kind === 'wire'">
         <div class="signal"></div>
         <div class="block input"><b>Right Mouse Button</b>Pressed ▸</div>
         <div class="block print">
-          <b>Print String</b>▸　In String　<strong>FIRE</strong>
+          <b>Print String</b>▸　In String　<strong>発射</strong>
         </div>
-        <div class="output">FIRE</div>
+        <div class="output">発射</div>
       </template>
       <template v-else-if="item.kind === 'map' || item.kind === 'chase'">
-        <div class="walkable"><i></i></div>
+        <div class="walkable"></div>
         <div class="island"></div>
-        <div class="route"></div>
-        <div v-if="item.kind === 'map'" class="route shortcut"></div>
-        <span class="walker"></span
-        ><span v-if="item.kind === 'map'" class="walker quick"></span>
-        <span class="goal"></span>
-        <label>{{ item.kind === "map" ? "スタート" : "敵" }}</label><label>{{
-          item.kind === "map" ? "広場" : "プレイヤー"
-        }}</label>
-      </template>
+        <template v-if="item.kind === 'map'">
+          <div class="sight"></div>
+          <span class="shooter"></span><span class="targetPoint"></span>
+          <label>射撃位置</label><label>仮の標的</label>
+        </template>
+        <template v-else>
+          <div class="route"></div>
+          <span class="walker"></span><span class="goal"></span>
+          <label>敵</label><label>プレイヤー</label>
+        </template></template
+      >
       <template
         v-else-if="['ball', 'life', 'target', 'fire'].includes(item.kind)"
       >
@@ -798,11 +800,7 @@ defineProps({ item: Object, mini: Boolean });
     1% 100%
   );
 }
-.shortcut {
-  scale: 1 -1;
-  top: 50%;
-  background: #eb7419;
-}
+
 .walker,
 .goal {
   top: 50%;
@@ -817,10 +815,7 @@ defineProps({ item: Object, mini: Boolean });
   background: #087955;
   animation: none;
 }
-.quick {
-  background: #ee671d;
-  animation-name: short;
-}
+
 @keyframes walk {
   0%,
   6% {
@@ -841,53 +836,63 @@ defineProps({ item: Object, mini: Boolean });
     top: 50%;
   }
 }
-@keyframes short {
-  0%,
-  6% {
-    left: 12%;
-    top: 50%;
-  }
-  23% {
-    left: 29%;
-    top: 82%;
-  }
-  54% {
-    left: 71%;
-    top: 82%;
-  }
-  71%,
-  100% {
-    left: 88%;
-    top: 50%;
-  }
-}
+
 .map .island {
-  height: 31%;
+  top: 41%;
+  height: 24%;
 }
-.map .shortcut {
-  height: 22%;
+.shooter,
+.targetPoint {
+  width: 5cqw;
+  height: 5cqw;
+  translate: -50% -50%;
+  top: 50%;
+  left: 14%;
+  background: #155bda;
 }
-.map .quick {
-  animation-name: direct;
+.targetPoint {
+  left: 86%;
+  background: white;
+  border: 1px solid #244368;
 }
-@keyframes direct {
+.shooter {
+  animation: strafe 5s ease-in-out -2.5s infinite;
+}
+.sight {
+  left: 14%;
+  top: 18%;
+  width: 74.2%;
+  height: 0.7cqw;
+  transform-origin: left;
+  rotate: 14deg;
+  background: #d34c00;
+  animation: aim 5s -2.5s infinite;
+}
+.map .scene label {
+  top: 73%;
+}
+@keyframes strafe {
   0%,
-  6% {
-    left: 12%;
-    top: 50%;
-  }
-  23% {
-    left: 29%;
-    top: 71%;
-  }
-  54% {
-    left: 71%;
-    top: 71%;
-  }
-  71%,
+  15%,
+  95%,
   100% {
-    left: 88%;
     top: 50%;
+  }
+  45%,
+  65% {
+    top: 18%;
+  }
+}
+@keyframes aim {
+  0%,
+  44%,
+  66%,
+  100% {
+    opacity: 0;
+  }
+  45%,
+  65% {
+    opacity: 1;
   }
 }
 .scene > .walker ~ label {
@@ -904,8 +909,5 @@ defineProps({ item: Object, mini: Boolean });
 }
 .scene .lane label {
   background: none;
-}
-.still .bullet {
-  left: 43%;
 }
 </style>
