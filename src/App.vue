@@ -28,9 +28,10 @@ import { parseRoute } from "./state";
 const chapter = ref(parseRoute(location.hash, lessons));
 const lesson = computed(() => lessons[chapter.value - 1]);
 const groups = {
-  1: "弾の発射と命中",
-  7: "炎と戦闘マップ",
-  9: "敵の追跡と効果音",
+  1: "ワールドと射撃の準備",
+  4: "弾の移動と命中",
+  8: "炎と敵の追跡",
+  11: "効果音と調整",
 };
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const paused = ref(reduced.matches);
@@ -186,7 +187,7 @@ onBeforeUnmount(() => {
               @expand="showImage"
             />
           </section>
-          <figure v-if="i === 0">
+          <figure v-if="i === (lesson.kind === 'world' ? 2 : 0)">
             <div class="animated" :class="{ paused }">
               <MotionPlate :kind="lesson.kind" />
               <button @click="paused = !paused" class="motion">
@@ -272,7 +273,7 @@ onBeforeUnmount(() => {
         <h3>プレイ中</h3>
         <p>
           ▶ で開始し、画面をクリックします。W・A・S・D
-          で移動し、マウスで視点を変えます。第4章から左クリックで発射します。Esc
+          で移動し、マウスで視点を変えます。第5章から左クリックで発射します。Esc
           で編集に戻ります。
         </p>
         <h3>レベルの編集</h3>

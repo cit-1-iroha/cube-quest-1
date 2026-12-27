@@ -63,9 +63,27 @@ test("すべての手順と表だけの節に、説明付きの画面例があ�
   }
   assert.deepEqual([...files], []);
 });
+test("第1章でワールドの当たり判定を作り、第2章から弾を扱う", () => {
+  assert.equal(lessons[0].kind, "world");
+  const world = JSON.stringify(lessons[0].sections);
+  for (const term of [
+    "Fab",
+    "岩",
+    "建物",
+    "木",
+    "緑の線",
+    "Auto Convex Collision",
+    "Use Complex Collision As Simple",
+    "カプセル",
+  ])
+    assert.ok(world.includes(term), term);
+  assert.equal(lessons[1].kind, "flight");
+  assert.match(lessons[1].intro, /第1章/);
+  assert.ok(lessons.every(({ kind }) => kind !== "cover"));
+});
 test("命中はダメージ通知で判定し、敵ごとの体力管理を行わない", () => {
   assert.doesNotMatch(JSON.stringify(lessons), /\bHP\b|三発|初期体力|耐久力/);
-  assert.equal(lessons[1].kind, "hit");
+  assert.equal(lessons[2].kind, "hit");
   assert.equal(lessons[8].kind, "defeat");
   assert.match(lessons[8].check, /一発/);
 });
@@ -137,7 +155,7 @@ test("進捗を保存せず、図は操作不要のCSSアニメーションで�
   );
 });
 test("素材の準備後、発射と被弾に直接音を割り当てる", () => {
-  assert.match(JSON.stringify(lessons[0]), /Fab/);
+  assert.match(JSON.stringify(lessons[1]), /Fab/);
   assert.doesNotMatch(
     JSON.stringify(lessons),
     /Sound Cue|サウンドキュー|ミッション|休憩|講師|minutes/i,

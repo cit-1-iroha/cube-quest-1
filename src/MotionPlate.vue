@@ -3,15 +3,21 @@ defineProps({ kind: String });
 </script>
 <template>
   <div class="diagram" :class="kind" aria-hidden="true">
-    <template v-if="kind === 'cover' || kind === 'chase'">
+    <template v-if="kind === 'world'">
       <div class="floor"></div>
       <div class="rock">岩</div>
-      <div v-if="kind === 'cover'" class="ray"></div>
+      <div class="tree"></div>
+      <b class="trunk">木の幹</b>
+      <div class="house"><b>建物</b></div>
+      <b class="door">入口</b>
+      <div class="pawn"></div>
+    </template>
+    <template v-else-if="kind === 'chase'">
+      <div class="floor"></div>
+      <div class="rock">岩</div>
       <div class="pawn"></div>
       <div class="box"></div>
-      <span>{{ kind === "cover" ? "射撃位置" : "敵" }}</span><span>{{
-        kind === "cover" ? "標的" : "プレイヤー"
-      }}</span>
+      <span>敵</span><span>プレイヤー</span>
     </template>
     <template v-else-if="kind === 'range'">
       <div class="lane"><span>毎秒 10 m</span><b>20 m</b><i></i></div>
@@ -246,7 +252,7 @@ i::before {
     left: 100%;
   }
 }
-.cover,
+.world,
 .chase {
   aspect-ratio: 2.8;
 }
@@ -262,40 +268,126 @@ i::before {
   background: #58748f;
   clip-path: polygon(10% 0, 80% 0, 100% 35%, 90% 100%, 5% 91%, 0 25%);
 }
-.cover .pawn {
-  animation: strafe 5s ease-in-out -2.5s infinite;
+.world {
+  --edge: #008449;
 }
-@keyframes strafe {
-  0%,
-  15%,
-  92%,
-  100% {
-    top: 45%;
+.world .rock {
+  inset: 31% 61% 31% 22%;
+  background: var(--edge);
+}
+.world .rock::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  clip-path: inherit;
+  background: #58748f;
+}
+.tree {
+  left: 56%;
+  top: 73%;
+  translate: -50% -50%;
+  width: 17cqw;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle closest-side,
+    #996139 30%,
+    var(--edge) 31% 38%,
+    #85ca8959 39% 99%,
+    transparent
+  );
+}
+.trunk {
+  left: 56%;
+  top: 26%;
+  translate: -50%;
+}
+.house {
+  inset: 11% 6% 11% 73%;
+  background: #fff5da;
+  border: 2px solid var(--edge);
+  border-left: none;
+  box-shadow:
+    inset -1.4cqw 0 #deb17a,
+    inset 0 1.4cqw #deb17a,
+    inset 0 -1.4cqw #deb17a;
+}
+.house::before,
+.house::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1.4cqw;
+  height: 32%;
+  border-left: 2px solid var(--edge);
+  background: #deb17a;
+}
+.house::after {
+  bottom: 0;
+}
+.house b {
+  top: 10%;
+  left: 50%;
+  translate: -50%;
+}
+.door {
+  right: 28%;
+  top: 24%;
+}
+.world .pawn {
+  animation: explore 8s linear -1.6s infinite;
+}
+@keyframes explore {
+  0% {
+    left: 9%;
+    top: 50%;
+  }
+  10%,
+  20% {
+    left: 19.3%;
+    top: 50%;
     rotate: 0deg;
   }
-  40%,
-  65% {
-    top: 18%;
-    rotate: 7deg;
+  23% {
+    left: 18%;
+    top: 50%;
+    rotate: 90deg;
   }
-}
-.ray {
-  top: 18%;
-  left: 11%;
-  height: 0.6cqw;
-  width: 78.6%;
-  transform-origin: left;
-  rotate: 7deg;
-  background: #ed670c;
-  animation: aim 5s step-end -2.5s infinite;
-}
-@keyframes aim {
-  0%,
-  65% {
-    opacity: 0;
+  34% {
+    left: 18%;
+    top: 83%;
+    rotate: 90deg;
   }
-  40% {
-    opacity: 1;
+  37% {
+    left: 18%;
+    top: 83%;
+    rotate: 0deg;
+  }
+  56% {
+    left: 42%;
+    top: 83%;
+    rotate: 0deg;
+  }
+  58% {
+    left: 43%;
+    top: 81%;
+    rotate: -70deg;
+  }
+  68% {
+    left: 47%;
+    top: 52%;
+    rotate: -70deg;
+  }
+  71% {
+    left: 49%;
+    top: 50%;
+    rotate: 0deg;
+  }
+  96%,
+  100% {
+    left: 85%;
+    top: 50%;
+    rotate: 0deg;
   }
 }
 .chase .pawn {
@@ -326,7 +418,7 @@ i::before {
   }
 }
 @media (max-width: 600px) {
-  .diagram:not(.cover, .chase) {
+  .diagram:not(.world, .chase) {
     aspect-ratio: 3;
   }
 }
