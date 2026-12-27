@@ -1,7 +1,21 @@
 import hero from "./assets/hero.webp";
-import jump from "./assets/jump.webp";
-import game from "./assets/game.webp";
-import flame from "./assets/flame.webp";
-import compare from "./assets/compare.webp";
+import target from "./assets/target.webp";
+import projectile from "./assets/projectile.webp";
+import spawn from "./assets/spawn.webp";
+import fire from "./assets/fire.webp";
+import arena from "./assets/arena.webp";
+import play from "./assets/play.webp";
+import nav from "./assets/nav.webp";
+import move from "./assets/move.webp";
 
-export const images = { hero, jump, game, flame, compare };
+export const images = {
+  hero,
+  target,
+  projectile,
+  spawn,
+  fire,
+  arena,
+  play,
+  nav,
+  move,
+};

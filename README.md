@@ -1,67 +1,24 @@
-# CUBE QUEST!　白いキューブをねらえ！
+# ゲーム制作ノート
 
-Unreal Engine で炎を発射するアクションを制作する大学生向けの教材です。Vue 3 と JavaScript で構成し、全12章で戦闘マップの設計から追跡する敵の実装までを扱います。
+Unreal Engine 5 の三人称テンプレートから、炎の弾で追跡する敵を倒すアクションを作る大学生向けの解説書です。
 
-## まず試す
+[公開版](https://cit-1-iroha.github.io/cube-quest-1/) を開くか、`docs/index.html` をダブルクリックします。教材の閲覧はオフラインでも可能です。ゲームは Unreal Editor で作ります。追加の岩、炎、効果音は第1章で Fab からまとめてプロジェクトに追加します。
 
-教室のPCでは、`docs/index.html` をダブルクリックしてブラウザで開きます。画像、フォント、JavaScript、スタイルが入っているので、この1ファイルをコピーすればオフラインでも使えます。公開後は [GitHub Pages](https://cit-1-iroha.github.io/cube-quest-1/) からも開けます。
+## 読み方
 
-- 「第1章を開く」で制作を始めます。一覧と上の番号から任意の手順に直接移動できる。
-- 授業中はページの末尾に #mission-7 を付けたURLで07に直接入れる。#missions は一覧。
-- 上の操作ガイドで編集時とプレイ中のキーを確認する。停止ボタンで演出を止められる。PCでは全画面にも切り替えられる。
-- 進捗を端末に保存しません。旧版で保存した値も参照しません。アドレス末尾で閲覧中の章を指定できます。
+- 「章一覧」から記事を選びます。`#mission-4` は第4章、`#mission-4-part-2` は第4章の第2節です。進捗は保存しません。
+- 「操作ガイド」でキー操作を確認できます。図の動きはヘッダーから停止・再開できます。画面例はクリックして拡大できます。
+- 第1〜6章では標的の体力、球の衝突、発射と命中を個別に検証します。第7〜8章では炎と中庭、第9〜12章では敵、経路探索、効果音、照準を扱います。
 
-## 授業前の確認
+## 更新と公開
 
-Third Person を土台にし、ひな形の移動とジャンプを残す。03にある制作中のゲーム画面は参考例。マップには敵をまだ置かない。07で初めてプレイヤーのグラフを開き、右ボタンから文字表示につなぐ。08以降で発射、寿命、炎、命中判定、追跡の順に進める。各図は説明用のループアニメーションです。UEプロジェクト本体は別途用意する。詳しい準備手順は TEACHER.md を参照。
+Node.js 24 で `npm ci` を実行し、`npm run dev` で開発用サーバーを起動します。本文は `src/lessons.json`、図は `src/MotionPlate.vue`、画面例は `src/assets` と `src/images.js` で管理します。
 
-## GitHub Pages で公開する
+`npm test` と `npm run build` で検証し、生成した `docs/index.html` を教室用に使えます。GitHub Pages の公開元は GitHub Actions です。main へのプッシュで Publish Cube Quest がソースから再ビルドし、docs を公開します。
 
-1. `cit-1-iroha/cube-quest-1` の Settings → Pages → Build and deployment → Source で GitHub Actions を選びます。
-2. `main` に変更をプッシュすると、Publish Cube Quest がソースをテストしてビルドし、生成した `docs` を公開します。手動で実行するときは Actions → Publish Cube Quest → Run workflow で `main` を選びます。
-3. deploy が成功したら、表示された公開URLでトップを開きます。URLの末尾に `#mission-7` を付けると、第7章が直接表示されます。
+## 参考資料
 
-## 独自サブドメイン
-
-ホスト名は未指定。準備ができたら対象の所有権を確認し、Settings → Pages → Custom domain に決めたホスト名だけを登録する。DNS管理画面でそのサブドメインの CNAME を cit-1-iroha.github.io に向ける。リポジトリ名や https:// はDNSの値に含めない。既存レコードは変更前に確認する。DNSと証明書の準備が済んだら Enforce HTTPS を有効にし、独自ホストの直下と各章を確認する。現在はDNS変更も独自ドメイン予約も行っていない。
-
-## 今後、ChatGPTから編集するとき
-
-GitHub連携で対象リポジトリへのアクセスを有効にします。依頼例は「cit-1-iroha/cube-quest-1 の第7章に接続前後の画像を加えて。スマホでも確認し、変更をプルリクエストにまとめて」です。`main` に取り込むと、設定済みの Actions が最新版をビルドして公開します。GitHub Desktop を使う場合は、次の作業前に Fetch origin → Pull origin を実行します。
-
-| 変更内容 | 編集先 |
-| --- | --- |
-| 授業の説明、手順、ヒント、画像名 | src/lessons.json |
-| トップ、画面遷移、演出 | src/App.vue |
-| 章ごとのHTML・CSSアニメーション | src/MotionPlate.vue |
-| 配色、スマホ、背景やバッジの動き | src/style.css |
-| 画像 | src/assets/ と src/images.js |
-| URLのハッシュ解析 | src/state.js |
-| 公開先とビルド設定 | .github/workflows/pages.yml と vite.config.js |
-
-## 開発と教室用ファイルの再作成
-
-Node.js 24 と npm を使用。プロジェクトのルートで実行する。
-
-```powershell
-npm ci
-npm run dev
-```
-
-開発サーバーは Ctrl + C で止める。変更後は verify.bat でテストとビルドを実行できます。手動での確認方法は以下の通りです。
-
-```powershell
-npm test
-npm run build
-npm run preview
-```
-
-docs/index.html は生成物。直接修正せず、再ビルドする。GitHub Actions は公開のたびにソースから生成し、リポジトリのファイルは書き換えない。教室用コピーも更新する際はローカルでビルドし直す。カスタムドメイン設定は GitHub で管理する。
-
-## 使用素材
-
-Vue、Lucide、Dela Gothic One を利用。各ライセンスの表示はビルドの際にHTMLに含める。ゲーム画面1枚と授業用イラストはプロジェクト内の教材。外部の配信サービスから読み込む素材はない。
-
-- [GitHub Desktop で既存のプロジェクトを公開する](https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-an-existing-project-to-github-using-github-desktop)
-- [Pages 向けのワークフロー](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
-- [サブドメインの設定](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+- [ういやまラボ「UE5で弾を撃つ」](https://uhiyama-lab.com/ja/notes/ue/spawn-actor-projectile-guide/) を前半の構成の参考にしました。
+- [Fab ウィンドウ](https://dev.epicgames.com/documentation/unreal-engine/fab-window-in-unreal-engine)、[発射物の実装](https://dev.epicgames.com/documentation/unreal-engine/implementing-projectiles-in-unreal-engine)、[敵の作成](https://dev.epicgames.com/documentation/unreal-engine/designer-08-create-an-enemy-in-unreal-engine)、[位置を指定した再生](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Kismet/UGameplayStatics/PlaySoundAtLocation/2) は Epic Games の資料を参照できます。
+- Fab で探す際の候補は [Free Magic Niagara](https://www.fab.com/listings/d0fe50c4-6ebe-40d5-b78a-56960832f49e) と [Free Modular Magic SFX](https://www.fab.com/listings/f0422e67-33d3-4c6e-b7a1-1059193960de) です。
+- 画面例は教材用の録画から抜き出したものです。Vue と Lucide のライセンスは生成時に HTML に含めます。

@@ -1,7 +1,6 @@
 export function parseRoute(hash, lessons) {
-  if (hash === "#clear") return "clear";
-  const match = /^#mission-(\d+)$/.exec(hash);
+  if (hash === "#clear") return lessons.length;
+  const match = /^#mission-(\d+)(?:-part-\d+)?$/.exec(hash);
   const id = Number(match?.[1]);
-  return lessons.some((s) => s.id === id) ? id : "home";
+  return lessons.some((lesson) => lesson.id === id) ? id : 1;
 }
-export const number = (n) => String(n).padStart(2, "0");

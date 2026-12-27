@@ -2,24 +2,52 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { parseRoute } from "../src/state.js";
-const lessons = JSON.parse(readFileSync("src/lessons.json", "utf8"));
-test("授業の番号、本文、画像を確認", () => {
+const read = (file) => readFileSync("src/" + file, "utf8");
+const lessons = JSON.parse(read("lessons.json"));
+
+test("各章の本文、図、確認方法と画面例がそろっている", () => {
   assert.equal(lessons.length, 12);
-  lessons.forEach((s, i) => {
-    assert.equal(s.id, i + 1);
-    for (const value of [s.name, s.title, s.intro, s.check, s.help, ...s.steps])
+  const diagrams = read("MotionPlate.vue");
+  lessons.forEach((lesson, index) => {
+    assert.equal(lesson.id, index + 1);
+    for (const value of [
+      lesson.name,
+      lesson.title,
+      lesson.intro,
+      lesson.check,
+      lesson.help,
+      lesson.caption,
+    ])
       assert.ok(value.trim());
-    assert.ok(s.steps.length > 0);
-    if (s.picture) {
-      assert.ok(existsSync("src/assets/" + s.picture + ".webp"));
-      assert.ok(s.alt);
+    assert.ok(
+      diagrams.includes("." + lesson.kind) ||
+        diagrams.includes("kind === '" + lesson.kind + "'"),
+      lesson.kind,
+    );
+    assert.ok(lesson.sections.length >= 2);
+    for (const section of lesson.sections) {
+      assert.ok(section.heading && section.body);
+      if (section.rows)
+        assert.ok(
+          section.rows.every((row) => row.length === 2 && row.every(Boolean)),
+        );
+      if (section.image) {
+        assert.ok(existsSync("src/assets/" + section.image + ".webp"));
+        assert.ok(read("images.js").includes(section.image + ".webp"));
+        assert.ok(section.legend);
+      }
     }
   });
 });
-test("章への直リンクと一覧への復帰", () => {
-  for (let s of lessons)
-    assert.equal(parseRoute("#mission-" + s.id, lessons), s.id);
-  for (let hash of [
+test("章と節の直リンク、従来の終了画面、無効なURL", () => {
+  for (const lesson of lessons) {
+    const hash = "#mission-" + lesson.id;
+    assert.equal(parseRoute(hash, lessons), lesson.id);
+    lesson.sections.forEach((_, i) =>
+      assert.equal(parseRoute(hash + "-part-" + (i + 1), lessons), lesson.id),
+    );
+  }
+  for (const hash of [
     "#top",
     "#missions",
     "",
@@ -27,14 +55,13 @@ test("章への直リンクと一覧への復帰", () => {
     "#mission-x",
     "#mission-0",
   ])
-    assert.equal(parseRoute(hash, lessons), "home");
-  assert.equal(parseRoute("#clear", lessons), "clear");
+    assert.equal(parseRoute(hash, lessons), 1);
+  assert.equal(parseRoute("#clear", lessons), lessons.length);
 });
 test("進捗を保存せず、図は操作不要のCSSアニメーションで表示", () => {
-  const read = (f) => readFileSync("src/" + f, "utf8");
   assert.doesNotMatch(
     read("state.js") + read("App.vue"),
-    /localStorage|sessionStorage|validProgress|finished|clicked|dialog\('reset'/,
+    /localStorage|sessionStorage/,
   );
   assert.doesNotMatch(
     read("MotionPlate.vue"),
@@ -44,16 +71,14 @@ test("進捗を保存せず、図は操作不要のCSSアニメーションで�
     read("MotionPlate.vue") + read("style.css"),
     /border-radius/,
   );
-  for (const l of lessons) {
-    assert.ok(l.caption);
-    assert.doesNotMatch(
-      JSON.stringify(l),
-      /だよ|よう！|しよう。|クリックしよう|比べよう|みよう|作ろう|できた！/,
-    );
-  }
 });
-test("戦闘マップの設計から入力、追跡へ進む", () => {
-  assert.equal(lessons[5].kind, "map");
-  assert.equal(lessons[6].kind, "wire");
-  assert.equal(lessons.at(-1).kind, "chase");
+test("素材の準備後、発射と被弾に直接音を割り当てる", () => {
+  assert.match(JSON.stringify(lessons[0]), /Fab/);
+  assert.doesNotMatch(
+    JSON.stringify(lessons),
+    /Sound Cue|サウンドキュー|ミッション|休憩|講師|minutes/i,
+  );
+  const audio = JSON.stringify(lessons[10]);
+  assert.match(audio, /Sound Wave/);
+  assert.match(audio, /Play Sound at Location/);
 });

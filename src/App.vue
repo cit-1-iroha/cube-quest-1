@@ -1,270 +1,299 @@
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount, nextTick } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import {
-  Box,
-  ArrowUpRight,
-  ArrowRight,
   ArrowLeft,
-  Check,
+  ArrowRight,
   BookOpen,
+  Box,
+  CheckCircle2,
+  ChevronDown,
+  Expand,
+  Keyboard,
+  Link2,
+  List,
+  Maximize,
+  Minimize,
   Pause,
   Play,
   X,
-  Grid2X2,
-  ChevronDown,
-  Maximize2,
-  Minimize2,
-  HelpCircle,
-  Keyboard,
-  ChevronsRight,
 } from "@lucide/vue";
+import MotionPlate from "./MotionPlate.vue";
 import lessons from "./lessons.json";
 import { images } from "./images";
-import { parseRoute, number } from "./state";
-import MotionPlate from "./MotionPlate.vue";
-const page = ref(parseRoute(location.hash, lessons));
-const current = computed(() => lessons.find((s) => s.id === page.value));
-const noMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const motion = ref(!noMotion.matches);
-const feedback = ref("");
-const full = ref(Boolean(document.fullscreenElement)),
-  canFull = !!document.fullscreenEnabled;
-const guide = ref(),
-  zoom = ref();
-const wrap = ref();
-function setFull() {
-  full.value = !!document.fullscreenElement;
+import { parseRoute } from "./state";
+
+const chapter = ref(parseRoute(location.hash, lessons));
+const lesson = computed(() => lessons[chapter.value - 1]);
+const groups = {
+  1: "弾の発射と命中",
+  7: "炎と戦闘マップ",
+  9: "敵の追跡と効果音",
+};
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const paused = ref(reduced.matches);
+const guide = ref();
+const preview = ref();
+const expanded = ref();
+const article = ref();
+const menu = ref();
+const full = ref(false);
+const canFull = document.fullscreenEnabled;
+
+function changeMotion(event) {
+  paused.value = event.matches;
 }
-async function fullscreen() {
+function showImage(section) {
+  expanded.value = section;
+  preview.value.showModal();
+}
+function syncFullscreen() {
+  full.value = Boolean(document.fullscreenElement);
+}
+async function toggleFullscreen() {
   try {
-    if (document.fullscreenElement) await document.exitFullscreen();
+    if (full.value) await document.exitFullscreen();
     else await document.documentElement.requestFullscreen();
   } catch {
-    feedback.value = "全画面に切り替えられませんでした。";
+    alert(
+      "全画面に切り替えられませんでした。ブラウザの全画面機能をお試しください。",
+    );
   }
 }
-async function route() {
-  const old = page.value;
-  page.value = parseRoute(location.hash, lessons);
-
-  feedback.value = "";
-  if (guide.value?.open) guide.value.close();
-  if (zoom.value?.open) zoom.value.close();
-  await nextTick();
-  const map = location.hash === "#missions";
-  if (map)
-    document.getElementById("missions")?.scrollIntoView({
-      behavior: old === "home" && motion.value ? "smooth" : "instant",
-    });
-  else window.scrollTo({ top: 0, behavior: "instant" });
-  if (!map) wrap.value?.focus({ preventScroll: true });
+function goToChapter(id) {
+  menu.value.close();
+  if (location.hash === "#mission-" + id) route();
 }
-function reduced(e) {
-  motion.value = !e.matches;
+async function route() {
+  chapter.value = parseRoute(location.hash, lessons);
+  guide.value.close();
+  preview.value.close();
+  menu.value.close();
+  await nextTick();
+  document.title = lesson.value.title + "｜ゲーム制作ノート";
+  if (location.hash === "#missions") {
+    menu.value.showModal();
+    return;
+  }
+  const section = document.getElementById(location.hash.slice(1));
+  if (section) section.scrollIntoView();
+  else window.scrollTo(0, 0);
+  (section || article.value).focus({ preventScroll: true });
 }
 onMounted(() => {
   window.addEventListener("hashchange", route);
-  document.addEventListener("fullscreenchange", setFull);
-  noMotion.addEventListener("change", reduced);
-  if (location.hash === "#missions") route();
+  document.addEventListener("fullscreenchange", syncFullscreen);
+  reduced.addEventListener("change", changeMotion);
+  route();
 });
 onBeforeUnmount(() => {
   window.removeEventListener("hashchange", route);
-  document.removeEventListener("fullscreenchange", setFull);
-  noMotion.removeEventListener("change", reduced);
+  document.removeEventListener("fullscreenchange", syncFullscreen);
+  reduced.removeEventListener("change", changeMotion);
 });
 </script>
+
 <template>
-  <div class="shell" :class="{ still: !motion }">
+  <div id="top" :class="{ paused }">
     <header>
-      <div class="nav">
-        <a class="brand" href="#top"><Box />アクションゲーム制作</a>
-        <nav>
-          <a href="#missions" aria-label="章一覧"><Grid2X2 />章一覧</a>
-          <button aria-label="操作ガイド" @click="guide.showModal()">
-            <BookOpen />操作ガイド
+      <div class="bar">
+        <a href="#top" class="brand"><Box :size="30" />ゲーム制作ノート</a>
+        <nav aria-label="表示と操作">
+          <button @click="menu.showModal()"><List />章一覧</button>
+          <button @click="guide.showModal()" aria-label="操作ガイド">
+            <Keyboard /><span>操作ガイド</span>
           </button>
-          <i></i>
           <button
-            class="icon"
-            :title="motion ? '動きを止める' : '動きを再開'"
-            :aria-label="motion ? '動きを止める' : '動きを再開'"
-            @click="motion = !motion"
+            @click="paused = !paused"
+            class="motion"
+            :aria-label="paused ? '図を再生' : '図を停止'"
           >
-            <Pause v-if="motion" fill="currentColor" /><Play
-              v-else
-              fill="currentColor"
-            />
+            <Play v-if="paused" /><Pause v-else /><span>{{
+              paused ? "図を再生" : "図を停止"
+            }}</span>
           </button>
           <button
             v-if="canFull"
-            class="icon expand"
+            class="full"
+            @click="toggleFullscreen"
             :aria-label="full ? '全画面を終了' : '全画面表示'"
-            @click="fullscreen"
           >
-            <Minimize2 v-if="full" /><Maximize2 v-else />
+            <Minimize v-if="full" /><Maximize v-else />
           </button>
         </nav>
       </div>
     </header>
-    <main ref="wrap" tabindex="-1">
-      <div v-if="page === 'home'">
-        <section class="hero">
-          <div class="art">
-            <img
-              :src="images.hero"
-              alt="緑の足場に立つキャラクターの攻撃が白いキューブに命中！"
-              fetchpriority="high"
-            />
-          </div>
-          <div class="ink"></div>
-          <div class="dots"></div>
-          <div class="intro">
-            <h1>
-              <span>白いキューブを</span><strong>ねらえ<span>！</span></strong>
-            </h1>
-            <p>岩の脇から炎を放ち、<br />追ってくる敵を倒します。</p>
-            <a class="cta" href="#mission-1"
-              ><Play fill="currentColor" />第1章を開く<ChevronsRight
-            /></a>
-          </div>
-        </section>
-        <section id="missions" class="map content">
-          <h2>章一覧</h2>
-          <div class="cards">
-            <a
-              class="card"
-              v-for="s in lessons"
-              :key="s.id"
-              :href="'#mission-' + s.id"
-            >
-              <div class="thumb">
-                <img v-if="s.picture" :src="images[s.picture]" :alt="s.alt" />
-                <MotionPlate v-else :item="s" /><em>{{ number(s.id) }}</em>
-              </div>
-              <div class="caption">
-                <b>{{ s.name }}</b><ArrowUpRight /></div
-            ></a>
-          </div>
-        </section>
-      </div>
-      <section v-else-if="current" :key="page" class="lesson content">
-        <div class="trail">
-          <a href="#missions"><ArrowLeft />一覧へ</a>
-          <div class="pips">
-            <a
-              v-for="s in lessons"
-              :key="s.id"
-              :class="{ active: s.id === page }"
-              :aria-label="number(s.id) + ' ' + s.name"
-              :aria-current="s.id === page ? 'step' : undefined"
-              :href="'#mission-' + s.id"
-              >{{ number(s.id) }}</a
-            >
-          </div>
+    <main>
+      <article :key="chapter" ref="article" tabindex="-1">
+        <div class="byline">
+          <a href="#missions" @click.prevent="menu.showModal()"
+            >Unreal Engine 5 で作る魔法アクション</a
+          ><span>第{{ chapter }}章</span>
         </div>
-        <div class="lessonTitle">
-          <h2>
-            <span>第{{ page }}章</span> {{ current.title }}
-          </h2>
-          <p>{{ current.intro }}</p>
-        </div>
-        <div class="spread">
-          <aside>
-            <figure>
-              <MotionPlate :item="current" />
-              <figcaption>{{ current.caption }}</figcaption>
-            </figure>
-            <div v-if="current.flow" class="nodeKey">
-              <b>{{ page === 10 ? "部品の組み合わせ" : "ノードのつなぎ方" }}</b>
-              <div v-for="s in current.flow" :key="s">{{ s }}</div>
-            </div>
-            <section class="memo">
-              <h4>制作の視点</h4>
-              <p>{{ current.note }}</p>
-            </section>
-            <button
-              v-if="current.picture"
-              class="picture"
-              @click="zoom.showModal()"
-              aria-label="参考画像を拡大"
-            >
-              <img
-                :src="images[current.picture]"
-                :alt="current.alt"
-              /><Maximize2 />
-            </button>
-          </aside>
-          <article>
-            <h3>{{ page === 1 ? "処理の設計" : "手順" }}</h3>
-            <ol>
-              <li v-for="step in current.steps" :key="step">{{ step }}</li>
-            </ol>
-            <div class="check">
-              <Check /><span>{{ current.check }}</span>
-            </div>
-            <details>
-              <summary><HelpCircle />確認のポイント<ChevronDown /></summary>
-              <p>{{ current.help }}</p>
-            </details>
-            <div class="actions">
-              <a :href="page > 1 ? '#mission-' + (page - 1) : '#top'"
-                ><ArrowLeft />戻る</a
-              >
-              <a
-                class="cta"
-                :href="
-                  page === lessons.length ? '#clear' : '#mission-' + (page + 1)
-                "
-                >{{ page === lessons.length ? "振り返りへ" : "次の章へ"
-                }}<ArrowRight
+        <h1>{{ lesson.title }}</h1>
+        <p class="intro">{{ lesson.intro }}</p>
+        <img
+          v-if="chapter === 1"
+          class="cover"
+          :src="images.hero"
+          alt="プレイヤーが手から炎を放ち、白いキューブを狙う完成イメージ"
+        />
+        <template
+          v-for="(section, i) in lesson.sections"
+          :key="section.heading"
+        >
+          <section
+            :id="'mission-' + chapter + '-part-' + (i + 1)"
+            tabindex="-1"
+          >
+            <h2>
+              {{ section.heading
+              }}<a
+                :href="'#mission-' + chapter + '-part-' + (i + 1)"
+                :aria-label="section.heading + 'へのリンク'"
+                ><Link2 :size="18"
               /></a>
-            </div>
-          </article>
+            </h2>
+            <p>{{ section.body }}</p>
+            <ol v-if="section.steps">
+              <li v-for="step in section.steps" :key="step">{{ step }}</li>
+            </ol>
+            <div v-if="section.flow" class="flow">{{ section.flow }}</div>
+            <table v-if="section.rows">
+              <thead>
+                <tr>
+                  <th v-for="head in section.rows[0]" :key="head">
+                    {{ head }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in section.rows.slice(1)" :key="row[0]">
+                  <th scope="row">{{ row[0] }}</th>
+                  <td>{{ row[1] }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <figure v-if="section.image">
+              <button
+                class="photo"
+                aria-label="画面例を拡大"
+                @click="showImage(section)"
+              >
+                <img
+                  :src="images[section.image]"
+                  :alt="section.legend"
+                /><Expand />
+              </button>
+              <figcaption>{{ section.legend }}</figcaption>
+            </figure>
+          </section>
+          <figure v-if="i === 0">
+            <MotionPlate :kind="lesson.kind" />
+            <figcaption>{{ lesson.caption }}</figcaption>
+          </figure>
+        </template>
+        <div class="check">
+          <CheckCircle2 />
+          <div>
+            <strong>動作の確認</strong>
+            <p>{{ lesson.check }}</p>
+          </div>
         </div>
-      </section>
-      <section v-else class="end content">
-        <h2>戦闘テストの振り返り</h2>
-        <p>
-          敵の接近に対して、どの位置からなら炎を当てられましたか。<br />岩の幅、弾の速さ、敵の速さから一つを選び、変更前後の違いを説明します。
-        </p>
-        <a class="cta" href="#missions"><Grid2X2 />章一覧へ</a>
-      </section>
-      <p role="status" class="notice" v-if="feedback">{{ feedback }}</p>
+        <details>
+          <summary>想定どおりに動かないときは<ChevronDown /></summary>
+          <p>{{ lesson.help }}</p>
+        </details>
+        <footer>
+          <a v-if="chapter > 1" :href="'#mission-' + (chapter - 1)"
+            ><ArrowLeft />前の章</a
+          >
+          <a
+            v-if="chapter < lessons.length"
+            class="next"
+            :href="'#mission-' + (chapter + 1)"
+            >次の章　{{ lessons[chapter].name }}<ArrowRight
+          /></a>
+          <a v-else class="next" href="#top">第1章へ戻る<ArrowRight /></a>
+        </footer>
+      </article>
+      <aside>
+        <div class="panel">
+          <h2><BookOpen />章一覧</h2>
+          <template v-for="lessonLink in lessons" :key="lessonLink.id">
+            <h3 v-if="groups[lessonLink.id]">{{ groups[lessonLink.id] }}</h3>
+            <a
+              :href="'#mission-' + lessonLink.id"
+              @click="goToChapter(lessonLink.id)"
+              :aria-current="chapter === lessonLink.id ? 'page' : undefined"
+              ><span>{{ lessonLink.id }}</span
+              >{{ lessonLink.name }}</a
+            >
+          </template>
+        </div>
+        <div class="panel local">
+          <h2><List />この記事の目次</h2>
+          <a
+            v-for="(s, i) in lesson.sections"
+            :key="s.heading"
+            :href="'#mission-' + chapter + '-part-' + (i + 1)"
+            >{{ s.heading }}</a
+          >
+        </div>
+      </aside>
     </main>
-
-    <dialog ref="guide" @click.self="guide.close()">
-      <div class="pop">
-        <button aria-label="閉じる" class="close" @click="guide.close()">
+    <dialog ref="menu" @click.self="menu.close()" aria-label="章一覧">
+      <div class="panel">
+        <button class="close" @click="menu.close()" aria-label="閉じる">
           <X />
         </button>
-        <h3><Keyboard />操作ガイド</h3>
-        <h4>プレイ中の操作</h4>
+        <h2><BookOpen />章一覧</h2>
+        <a
+          v-for="l in lessons"
+          :key="l.id"
+          :href="'#mission-' + l.id"
+          @click="goToChapter(l.id)"
+          :aria-current="chapter === l.id ? 'page' : undefined"
+          ><span>{{ l.id }}</span
+          >{{ l.name }}</a
+        >
+      </div>
+    </dialog>
+    <dialog ref="guide" @click.self="guide.close()" aria-label="操作ガイド">
+      <div class="guide">
+        <button class="close" @click="guide.close()" aria-label="閉じる">
+          <X />
+        </button>
+        <h2>操作ガイド</h2>
+        <h3>プレイ中</h3>
         <p>
-          <kbd>W A S D</kbd> 移動　<kbd>Space</kbd> ジャンプ　<kbd>Esc</kbd>
-          停止
+          ▶ で開始し、画面をクリックします。W・A・S・D
+          で移動し、マウスで視点を変えます。第4章から左クリックで発射します。Esc
+          で編集に戻ります。
         </p>
+        <h3>レベルの編集</h3>
         <p>
-          マウスでカメラの向きを変えます。第8章以降は右クリックで弾を発射します。
+          W で移動、E で回転、R で拡大縮小に切り替えます。Alt
+          を押しながら矢印をドラッグすると複製できます。Ctrl ＋ Z
+          で取り消し、Ctrl ＋ S で保存します。
         </p>
-        <h4>レベルの編集</h4>
-        <p><kbd>W</kbd> 移動　<kbd>E</kbd> 回転　<kbd>R</kbd> 拡大縮小</p>
+        <h3>Blueprint の編集</h3>
         <p>
-          Alt を押しながら移動の矢印をドラッグすると複製できます。Ctrl ＋ Z
-          で直前の変更を戻し、Ctrl ＋ S で保存します。
-        </p>
-        <h4>Blueprint の編集</h4>
-        <p>
-          イベントグラフの空白を右クリックするとノードを検索できます。ピンから線を引くと、接続可能なノードに候補を絞れます。
+          Ctrl ＋ Space
+          でコンテンツドロワーを開きます。グラフではピンから空白へドラッグしてノード名を検索します。変更後はコンパイルして保存します。
         </p>
       </div>
     </dialog>
-    <dialog ref="zoom" class="zoom" @click="zoom.close()">
-      <button aria-label="拡大を終了" class="close"><X /></button
-      ><img
-        v-if="current?.picture"
-        :src="images[current.picture]"
-        :alt="current.alt"
+    <dialog
+      ref="preview"
+      class="preview"
+      aria-label="画面例"
+      @click="preview.close()"
+    >
+      <button class="close" aria-label="拡大を終了"><X /></button>
+      <img
+        v-if="expanded"
+        :src="images[expanded.image]"
+        :alt="expanded.legend"
       />
     </dialog>
   </div>
