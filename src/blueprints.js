@@ -78,7 +78,7 @@ export const graphs = {
   trial: {
     owner: "BP_Target",
     caption:
-      "テスト用の配線です。青い線で送信先を自分自身にします。確認後は開始時の送信を外し、上の受信処理を残します。",
+      "青い線で通知の送り先に箱自身を指定します。テスト後は Apply Damage と Self を削除し、Event AnyDamage から Print String への配線を残します。",
     nodes: [
       event("Event BeginPlay", [[null, exec("test")]]),
       self(74, 114, "box"),
@@ -92,7 +92,7 @@ export const graphs = {
   stop: {
     owner: "BP_Ember",
     caption:
-      "衝突情報から Hit Actor を取り出して確認します。Is Not Valid なら弾だけを消します。成功側は次の図へ続きます。",
+      "Hit Actor を Is Valid で確認します。相手が見つからなければ、Is Not Valid から弾を消します。相手が見つかったときの処理は次の図に続きます。",
     nodes: [
       event("On Projectile Stop", [
         [null, exec("start")],
@@ -113,7 +113,7 @@ export const graphs = {
   send: {
     owner: "BP_Ember",
     caption:
-      "上の図で確認した Hit Actor を Damaged Actor にもつなぎます。通知を送り終えたら、右端で弾自身を消します。",
+      "前の図で Is Valid につないだ Hit Actor を、Damaged Actor にもつなぎます。通知を送った後、右端の Destroy Actor で弾を消します。",
     nodes: [
       valid(20, 20, false),
       node(
@@ -152,7 +152,7 @@ export const graphs = {
   cast: {
     owner: "BP_ThirdPersonCharacter",
     caption:
-      "生成に成功したときだけ発射音を鳴らします。黄色い線で発射口の座標を渡します。失敗側には第4章の表示を残します。",
+      "弾の生成に成功したときだけ発射音を鳴らします。黄色い線で発射口の座標を渡します。Is Not Valid 側には「生成失敗」の表示を残します。",
     nodes: [
       node("Spawn Actor BP_Ember", 20, 20, 195, [
         [null, exec("start")],
