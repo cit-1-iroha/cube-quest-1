@@ -25,6 +25,8 @@ import lessons from "./lessons.json";
 import { images } from "./images";
 import { parseRoute } from "./state";
 
+const title = "Unreal Engine 5 で作る魔法アクション";
+const cover = (id) => images["chapters/" + id];
 const chapter = ref(parseRoute(location.hash, lessons));
 const lesson = computed(() => lessons[chapter.value - 1]);
 const groups = {
@@ -38,8 +40,7 @@ const paused = ref(reduced.matches);
 const guide = ref();
 const preview = ref();
 const expanded = ref();
-const article = ref();
-const menu = ref();
+const content = ref();
 const full = ref(false);
 const canFull = document.fullscreenEnabled;
 
@@ -63,25 +64,17 @@ async function toggleFullscreen() {
     );
   }
 }
-function goToChapter(id) {
-  menu.value.close();
-  if (location.hash === "#mission-" + id) route();
-}
 async function route() {
   chapter.value = parseRoute(location.hash, lessons);
   guide.value.close();
   preview.value.close();
-  menu.value.close();
   await nextTick();
-  document.title = lesson.value.title + "｜ゲーム制作ノート";
-  if (location.hash === "#missions") {
-    menu.value.showModal();
-    return;
-  }
-  const section = document.getElementById(location.hash.slice(1));
+  document.title = (lesson.value?.title ?? title) + "｜ゲーム制作ノート";
+  const section =
+    chapter.value && document.getElementById(location.hash.slice(1));
   if (section) section.scrollIntoView();
   else window.scrollTo(0, 0);
-  (section || article.value).focus({ preventScroll: true });
+  (section || content.value).focus({ preventScroll: true });
 }
 onMounted(() => {
   window.addEventListener("hashchange", route);
@@ -102,7 +95,7 @@ onBeforeUnmount(() => {
       <div class="bar">
         <a href="#top" class="brand"><Box :size="30" />ゲーム制作ノート</a>
         <nav aria-label="表示と操作">
-          <button @click="menu.showModal()"><List />章一覧</button>
+          <a v-if="lesson" href="#top"><List />章一覧</a>
           <button @click="guide.showModal()" aria-label="操作ガイド">
             <Keyboard /><span>操作ガイド</span>
           </button>
@@ -117,17 +110,33 @@ onBeforeUnmount(() => {
         </nav>
       </div>
     </header>
-    <main>
-      <article :key="chapter" ref="article" tabindex="-1">
+    <main v-if="!lesson" ref="content" class="opening" tabindex="-1">
+      <div class="welcome">
+        <div>
+          <h1>{{ title }}</h1>
+          <p>
+            岩や木を配置したワールドで、追いかけてくる敵を炎の弾で倒すゲームを作ります。
+          </p>
+        </div>
+        <a class="next" href="#mission-1">第1章から始める<ArrowRight /></a>
+      </div>
+      <div class="chapters" aria-label="章一覧" role="navigation">
+        <a v-for="item in lessons" :key="item.id" :href="'#mission-' + item.id">
+          <img :src="cover(item.id)" alt="" width="1440" height="600" />
+          <span>第{{ item.id }}章<ArrowRight :size="16" /></span>
+          <h2>{{ item.title }}</h2>
+        </a>
+      </div>
+    </main>
+    <main v-else :id="'mission-' + chapter" ref="content" tabindex="-1">
+      <article :key="chapter">
         <div class="byline">
-          <a href="#missions" @click.prevent="menu.showModal()"
-            >Unreal Engine 5 で作る魔法アクション</a
-          ><span>第{{ chapter }}章</span>
+          <a href="#top">{{ title }}</a><span>第{{ chapter }}章</span>
         </div>
         <h1>{{ lesson.title }}</h1>
         <img
           class="cover"
-          :src="images['chapters/' + chapter]"
+          :src="cover(chapter)"
           :alt="lesson.coverAlt"
           width="1440"
           height="600"
@@ -213,27 +222,34 @@ onBeforeUnmount(() => {
           <a v-if="chapter > 1" :href="'#mission-' + (chapter - 1)"
             ><ArrowLeft />前の章</a
           >
+          <a v-else href="#top"><ArrowLeft />章一覧</a>
           <a
             v-if="chapter < lessons.length"
             class="next"
             :href="'#mission-' + (chapter + 1)"
             >次の章　{{ lessons[chapter].name }}<ArrowRight
           /></a>
-          <a v-else class="next" href="#top">第1章へ戻る<ArrowRight /></a>
+          <a v-else class="next" href="#top">章一覧へ戻る<ArrowRight /></a>
         </footer>
       </article>
       <aside>
-        <div class="panel">
+        <div class="panel catalog">
           <h2><BookOpen />章一覧</h2>
           <template v-for="lessonLink in lessons" :key="lessonLink.id">
             <h3 v-if="groups[lessonLink.id]">{{ groups[lessonLink.id] }}</h3>
             <a
               :href="'#mission-' + lessonLink.id"
-              @click="goToChapter(lessonLink.id)"
               :aria-current="chapter === lessonLink.id ? 'page' : undefined"
-              ><span>{{ lessonLink.id }}</span
-              >{{ lessonLink.name }}</a
             >
+              <span>{{ lessonLink.id }}</span>
+              {{ lessonLink.name }}
+              <img
+                :src="cover(lessonLink.id)"
+                alt=""
+                width="1440"
+                height="600"
+              />
+            </a>
           </template>
         </div>
         <div class="panel local">
@@ -247,23 +263,6 @@ onBeforeUnmount(() => {
         </div>
       </aside>
     </main>
-    <dialog ref="menu" @click.self="menu.close()" aria-label="章一覧">
-      <div class="panel">
-        <button class="close" @click="menu.close()" aria-label="閉じる">
-          <X />
-        </button>
-        <h2><BookOpen />章一覧</h2>
-        <a
-          v-for="l in lessons"
-          :key="l.id"
-          :href="'#mission-' + l.id"
-          @click="goToChapter(l.id)"
-          :aria-current="chapter === l.id ? 'page' : undefined"
-          ><span>{{ l.id }}</span
-          >{{ l.name }}</a
-        >
-      </div>
-    </dialog>
     <dialog ref="guide" @click.self="guide.close()" aria-label="操作ガイド">
       <div class="guide">
         <button class="close" @click="guide.close()" aria-label="閉じる">

@@ -79,9 +79,13 @@ main {
 .bar,
 .brand,
 nav,
+nav a,
 button,
 footer,
 footer a,
+.welcome,
+.next,
+.chapters span,
 .panel h2,
 .panel a,
 .byline,
@@ -113,13 +117,16 @@ nav {
   font-weight: 600;
 }
 button svg:not(.blueprint),
+nav svg,
+.next svg,
 footer svg,
 summary svg,
 .panel svg {
   width: 19px;
   height: 19px;
 }
-nav button {
+nav button,
+nav a {
   min-height: 38px;
 }
 .animated {
@@ -144,12 +151,14 @@ nav button {
 }
 main {
   display: grid;
+  scroll-margin-top: 65px;
   grid-template-columns: minmax(0, 1fr) 292px;
   gap: 24px;
   padding: 26px 0 48px;
 }
 article,
-.panel {
+.panel,
+.chapters a {
   background: white;
   box-shadow: 0 2px 7px #23477407;
   border: 1px solid #e4ecf5;
@@ -187,9 +196,58 @@ h1 {
   font-size: 15px;
   margin-top: 18px;
 }
-img.cover {
+img.cover,
+.chapters img {
   width: 100%;
   height: auto;
+}
+.opening {
+  display: block;
+}
+.welcome {
+  margin: 4px 0 24px;
+  gap: 16px;
+}
+.welcome h1 {
+  margin: 0 0 6px;
+  word-break: auto-phrase;
+}
+.welcome p {
+  color: var(--sub);
+  line-height: 1.8;
+}
+.welcome .next {
+  flex: none;
+  font-size: 14px;
+}
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.chapters a {
+  padding-bottom: 14px;
+}
+.chapters span {
+  margin: 10px 14px 4px;
+  justify-content: space-between;
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.chapters h2 {
+  margin-inline: 14px;
+  font-size: 16px;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+.chapters a:hover {
+  border-color: #80b9fa;
+  box-shadow: 0 4px 16px #19467517;
+}
+.chapters a:hover h2 {
+  color: var(--blue);
 }
 section {
   scroll-margin-top: 78px;
@@ -415,6 +473,16 @@ footer {
   text-align: center;
   font-weight: 400;
 }
+.catalog a {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  row-gap: 4px;
+}
+.catalog img {
+  grid-column: 2;
+  width: 132px;
+  height: auto;
+}
 .panel [aria-current] {
   background: #eaf4ff;
   color: #095dc9;
@@ -429,8 +497,7 @@ footer {
   top: 82px;
   margin-top: 16px;
 }
-.local h2,
-dialog .panel h2 {
+.local h2 {
   margin-bottom: 7px;
 }
 .local a {
@@ -477,6 +544,10 @@ dialog::backdrop {
   animation-play-state: paused !important;
 }
 @media (max-width: 1000px) {
+  .chapters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
   main {
     grid-template-columns: minmax(0, 1fr) 252px;
     gap: 14px;
@@ -490,6 +561,12 @@ dialog::backdrop {
   }
 }
 @media (max-width: 850px) {
+  .welcome {
+    flex-wrap: wrap;
+  }
+  .welcome .next {
+    margin: 0;
+  }
   main {
     display: block;
     max-width: 740px;
@@ -509,6 +586,31 @@ dialog::backdrop {
   main {
     width: 100%;
     padding: 0;
+  }
+  .opening {
+    padding: 18px 4% 32px;
+  }
+  .welcome {
+    margin: 0 0 20px;
+    gap: 12px;
+  }
+  .welcome .next {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  .chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .chapters a {
+    padding-bottom: 9px;
+  }
+  .chapters span {
+    margin: 7px 9px 3px;
+  }
+  .chapters h2 {
+    font-size: 14px;
+    margin-inline: 9px;
   }
   article {
     padding: 20px 5%;
@@ -530,12 +632,13 @@ dialog::backdrop {
     gap: 10px;
     font-size: 13px;
   }
-  nav button {
+  nav button,
+  nav a {
     gap: 4px;
     min-width: 32px;
     justify-content: center;
   }
-  nav span,
+  nav:has(a) span,
   .full {
     display: none;
   }

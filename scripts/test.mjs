@@ -121,7 +121,7 @@ test("本文の配線図は入出力の型が合い、実行線とデータ線�
     }
   }
 });
-test("章と節の直リンク、従来の終了画面、無効なURL", () => {
+test("章と節の直リンクと従来の終了画面は章番号を保つ", () => {
   for (const lesson of lessons) {
     const hash = "#mission-" + lesson.id;
     assert.equal(parseRoute(hash, lessons), lesson.id);
@@ -129,6 +129,9 @@ test("章と節の直リンク、従来の終了画面、無効なURL", () => {
       assert.equal(parseRoute(hash + "-part-" + (i + 1), lessons), lesson.id),
     );
   }
+  assert.equal(parseRoute("#clear", lessons), lessons.length);
+});
+test("初回表示、章一覧、無効なURLではオープニングを表示する", () => {
   for (const hash of [
     "#top",
     "#missions",
@@ -137,8 +140,7 @@ test("章と節の直リンク、従来の終了画面、無効なURL", () => {
     "#mission-x",
     "#mission-0",
   ])
-    assert.equal(parseRoute(hash, lessons), 1);
-  assert.equal(parseRoute("#clear", lessons), lessons.length);
+    assert.equal(parseRoute(hash, lessons), null);
 });
 test("進捗を保存せず、図は操作不要のCSSアニメーションで表示", () => {
   assert.doesNotMatch(
