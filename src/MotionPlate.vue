@@ -20,14 +20,14 @@ defineProps({ kind: String });
     </template>
     <template v-else>
       <span>{{ kind === "sound" ? "発射音" : "発射口" }}</span>
-      <span>{{ kind === "sound" ? "命中音" : "標的" }}</span>
+      <span>{{
+        kind === "sound" ? "命中音" : kind === "defeat" ? "敵" : "標的"
+      }}</span>
       <div class="path"></div>
       <div class="pawn"></div>
       <div class="box"></div>
       <i class="shot"></i>
-      <div v-if="kind === 'health'" class="hp">
-        <b v-for="n in 4" :key="n">{{ (4 - n) * 25 }}</b>
-      </div>
+      <b v-if="kind === 'hit'" class="notice">命中</b>
       <template v-if="kind === 'sound'">
         <div class="wave"></div>
         <div class="wave impact"></div>
@@ -180,64 +180,32 @@ i::before {
     scale: 1.7;
   }
 }
-.health .shot {
-  animation-duration: 2s;
-  animation-delay: 0s;
-}
-.hp {
-  top: 3%;
+.notice {
+  top: 4%;
   left: 89%;
-  color: #0d795d;
-}
-.hp b {
   translate: -50%;
-  animation: hp 6s step-end infinite;
+  color: #047459;
+  animation: notice 4s step-end -1.6s infinite;
 }
-.hp b:nth-child(2) {
-  animation-delay: -4.6s;
-  animation-name: remaining;
-}
-.hp b:nth-child(3) {
-  animation-delay: -2.6s;
-  animation-name: remaining;
-}
-.hp b:nth-child(4) {
-  animation-name: zero;
-}
-@keyframes zero {
+@keyframes notice {
   0% {
     opacity: 0;
   }
-  90% {
+  70% {
     opacity: 1;
   }
 }
-@keyframes hp {
+.defeat .box {
+  clip-path: circle(50%);
+  background: #6388ac;
+  box-shadow: none;
+  animation: vanish 4s step-end -1.6s infinite;
+}
+@keyframes vanish {
   0% {
     opacity: 1;
   }
-  23.333%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes remaining {
-  0% {
-    opacity: 1;
-  }
-  33.333%,
-  100% {
-    opacity: 0;
-  }
-}
-.health .box {
-  animation: destroy 6s step-end infinite;
-}
-@keyframes destroy {
-  0% {
-    opacity: 1;
-  }
-  90% {
+  70% {
     opacity: 0;
   }
 }

@@ -7,6 +7,7 @@ import {
   Box,
   CheckCircle2,
   ChevronDown,
+  Expand,
   Keyboard,
   Link2,
   List,
@@ -17,6 +18,8 @@ import {
   X,
 } from "@lucide/vue";
 import MotionPlate from "./MotionPlate.vue";
+import Blueprint from "./Blueprint.vue";
+import { graphs } from "./blueprints";
 import ScreenShot from "./ScreenShot.vue";
 import lessons from "./lessons.json";
 import { images } from "./images";
@@ -93,7 +96,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div id="top" :class="{ paused }">
+  <div id="top">
     <header>
       <div class="bar">
         <a href="#top" class="brand"><Box :size="30" />ゲーム制作ノート</a>
@@ -101,15 +104,6 @@ onBeforeUnmount(() => {
           <button @click="menu.showModal()"><List />章一覧</button>
           <button @click="guide.showModal()" aria-label="操作ガイド">
             <Keyboard /><span>操作ガイド</span>
-          </button>
-          <button
-            @click="paused = !paused"
-            class="motion"
-            :aria-label="paused ? '図を再生' : '図を停止'"
-          >
-            <Play v-if="paused" /><Pause v-else /><span>{{
-              paused ? "図を再生" : "図を停止"
-            }}</span>
           </button>
           <button
             v-if="canFull"
@@ -162,7 +156,14 @@ onBeforeUnmount(() => {
                 </div>
               </li>
             </ol>
-            <div v-if="section.flow" class="flow">{{ section.flow }}</div>
+            <figure v-if="section.graph" class="wiring">
+              <button @click="showImage(section)">
+                <span>{{ graphs[section.graph].owner }} の配線</span>
+                <Expand :size="15" />拡大
+                <Blueprint :name="section.graph" />
+              </button>
+              <figcaption>{{ graphs[section.graph].caption }}</figcaption>
+            </figure>
             <table v-if="section.rows">
               <thead>
                 <tr>
@@ -185,7 +186,13 @@ onBeforeUnmount(() => {
             />
           </section>
           <figure v-if="i === 0">
-            <MotionPlate :kind="lesson.kind" />
+            <div class="animated" :class="{ paused }">
+              <MotionPlate :kind="lesson.kind" />
+              <button @click="paused = !paused" class="motion">
+                <Play v-if="paused" /><Pause v-else />
+                {{ paused ? "図を再生" : "図を停止" }}
+              </button>
+            </div>
             <figcaption>{{ lesson.caption }}</figcaption>
           </figure>
         </template>
@@ -284,10 +291,18 @@ onBeforeUnmount(() => {
       ref="preview"
       class="preview"
       aria-label="画面例"
-      @click="preview.close()"
+      @click.self="preview.close()"
     >
-      <button class="close" aria-label="拡大を終了"><X /></button>
-      <figure v-if="expanded">
+      <button class="close" aria-label="拡大を終了" @click="preview.close()">
+        <X />
+      </button>
+      <figure v-if="expanded?.graph">
+        <div class="enlarged" tabindex="0">
+          <Blueprint :name="expanded.graph" />
+        </div>
+        <figcaption>{{ graphs[expanded.graph].caption }}</figcaption>
+      </figure>
+      <figure v-else-if="expanded" @click="preview.close()">
         <img :src="images[expanded.image]" :alt="expanded.legend" />
         <figcaption>{{ expanded.legend }}</figcaption>
       </figure>

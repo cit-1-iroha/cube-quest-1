@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { parseRoute } from "../src/state.js";
+import { graphs, layout } from "../src/blueprints.js";
 const read = (file) => readFileSync("src/" + file, "utf8");
 const lessons = JSON.parse(read("lessons.json"));
 
@@ -52,6 +53,46 @@ test("すべての手順と表だけの節に、説明付きの画面例があ�
     }
   }
   assert.deepEqual([...files], []);
+});
+test("命中はダメージ通知で判定し、敵ごとの体力管理を行わない", () => {
+  assert.doesNotMatch(JSON.stringify(lessons), /\bHP\b|三発|初期体力|耐久力/);
+  assert.equal(lessons[1].kind, "hit");
+  assert.equal(lessons[8].kind, "defeat");
+  assert.match(lessons[8].check, /一発/);
+});
+test("本文の配線図は入出力の型が合い、実行線とデータ線の両端がつながる", () => {
+  const names = lessons
+    .flatMap((l) => l.sections.map((s) => s.graph))
+    .filter(Boolean);
+  assert.deepEqual(names, [
+    "receive",
+    "trial",
+    "stop",
+    "send",
+    "defeat",
+    "cast",
+    "impact",
+  ]);
+  for (const name of names) {
+    const { blocks, paths } = layout(graphs[name]);
+    const pins = blocks.flatMap((b) => b.pins).filter((p) => p.wire);
+    assert.equal(pins.length, paths.length * 2, name);
+    for (const pin of pins) {
+      assert.ok(
+        pins.some(
+          (other) =>
+            other.side !== pin.side &&
+            other.wire === pin.wire &&
+            other.type === pin.type,
+        ),
+        name,
+      );
+    }
+    if (name === "cast" || name === "impact") {
+      assert.ok(blocks.some((b) => b.title === "Play Sound at Location"));
+      assert.ok(paths.some((p) => p.type === "vector"));
+    }
+  }
 });
 test("章と節の直リンク、従来の終了画面、無効なURL", () => {
   for (const lesson of lessons) {
