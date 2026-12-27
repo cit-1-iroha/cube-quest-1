@@ -14,6 +14,7 @@ test("各章の本文、図、確認方法と画面例がそろっている", ()
     for (const value of [
       lesson.name,
       lesson.title,
+      lesson.coverAlt,
       lesson.intro,
       lesson.check,
       lesson.help,
@@ -34,6 +35,14 @@ test("各章の本文、図、確認方法と画面例がそろっている", ()
         );
     }
   });
+});
+test("各章に専用の章扉イラストがある", () => {
+  const covers = lessons.map(({ id }) => {
+    const data = readFileSync(`src/assets/chapters/${id}.webp`);
+    assert.equal(data.toString("ascii", 8, 12), "WEBP");
+    return data.toString("base64");
+  });
+  assert.equal(new Set(covers).size, lessons.length);
 });
 test("すべての手順と表だけの節に、説明付きの画面例がある", () => {
   const files = new Set(readdirSync("src/assets/steps"));

@@ -7,7 +7,7 @@ assert.ok(
   "External assets found",
 );
 const lessons = JSON.parse(readFileSync("src/lessons.json", "utf8"));
-const assets = new Set(["hero"]);
+const assets = new Set(lessons.map(({ id }) => "chapters/" + id));
 for (const section of lessons.flatMap((lesson) => lesson.sections)) {
   if (section.image) assets.add(section.image);
   for (const step of section.steps ?? []) assets.add(step.image);

@@ -4,7 +4,7 @@
   --line: #dce6f1;
   --sub: #546b84;
   font:
-    15px/2.12 "Noto Sans JP",
+    14px/2.15 "Noto Sans JP",
     "Hiragino Sans",
     "Yu Gothic UI",
     Meiryo,
@@ -99,7 +99,7 @@ summary,
   color: var(--ink);
   font-weight: 750;
   letter-spacing: 0.025em;
-  font-size: 20px;
+  font-size: 19px;
 }
 .brand svg {
   color: var(--blue);
@@ -109,7 +109,7 @@ summary,
 nav {
   gap: 22px;
   color: #435c76;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
 }
 button svg:not(.blueprint),
@@ -159,7 +159,7 @@ article {
   overflow-wrap: anywhere;
 }
 .byline {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--blue);
   gap: 13px;
@@ -179,29 +179,26 @@ h3 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(27px, 2.5vw, 34px);
+  font-size: clamp(25px, 2.4vw, 32px);
   margin: 10px 0 14px;
   letter-spacing: 0.015em;
-  line-height: 1.5;
 }
 .intro {
-  font-size: 16px;
+  font-size: 15px;
+  margin-top: 18px;
 }
 img.cover {
-  margin-top: 22px;
   width: 100%;
-  aspect-ratio: 2.24;
-  object-fit: cover;
-  object-position: center 32%;
+  height: auto;
 }
 section {
   scroll-margin-top: 78px;
 }
 article h2 {
-  font-size: 23px;
+  font-size: 22px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 9px;
-  margin: 39px 0 16px;
+  margin: 46px 0 16px;
 }
 article h2 a {
   padding-left: 8px;
@@ -243,8 +240,8 @@ table,
 }
 figcaption {
   color: var(--sub);
-  font-size: 13px;
-  line-height: 1.9;
+  font-size: 12.5px;
+  line-height: 2;
   margin-top: 7px;
 }
 figcaption svg {
@@ -278,7 +275,7 @@ figcaption svg {
 table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.95;
 }
 th,
@@ -370,7 +367,7 @@ details p {
 }
 footer {
   justify-content: space-between;
-  font-size: 14px;
+  font-size: 13px;
 }
 .next {
   margin-left: auto;
@@ -391,7 +388,7 @@ footer {
 .panel h2 {
   padding: 0 20px 13px;
   border-bottom: 1px solid var(--line);
-  font-size: 17px;
+  font-size: 16px;
 }
 .panel svg {
   color: var(--blue);
@@ -452,7 +449,7 @@ dialog::backdrop {
   padding: 22px;
 }
 .guide h3 {
-  font-size: 17px;
+  font-size: 16px;
   margin: 16px 0 4px;
 }
 .preview {
@@ -550,19 +547,16 @@ dialog::backdrop {
     padding-left: 8px;
   }
   h1 {
-    font-size: 24px;
-    margin: 9px 0;
+    font-size: 23px;
+    margin: 9px 0 12px;
   }
   .intro {
-    font-size: 15px;
-  }
-  img.cover {
-    aspect-ratio: 1.8;
-    margin-top: 16px;
+    font-size: 14px;
+    margin-top: 14px;
   }
   article h2 {
-    font-size: 19px;
-    margin: 30px 0 14px;
+    font-size: 18px;
+    margin: 36px 0 14px;
   }
   section {
     scroll-margin-top: 66px;
@@ -580,7 +574,6 @@ dialog::backdrop {
   }
   footer {
     flex-wrap: wrap;
-    font-size: 13px;
   }
   .next {
     padding: 8px;

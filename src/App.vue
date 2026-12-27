@@ -124,13 +124,14 @@ onBeforeUnmount(() => {
           ><span>第{{ chapter }}章</span>
         </div>
         <h1>{{ lesson.title }}</h1>
-        <p class="intro">{{ lesson.intro }}</p>
         <img
-          v-if="chapter === 1"
           class="cover"
-          :src="images.hero"
-          alt="プレイヤーが手から炎を放ち、白いキューブを狙う完成イメージ"
+          :src="images['chapters/' + chapter]"
+          :alt="lesson.coverAlt"
+          width="1440"
+          height="600"
         />
+        <p class="intro">{{ lesson.intro }}</p>
         <template
           v-for="(section, i) in lesson.sections"
           :key="section.heading"
