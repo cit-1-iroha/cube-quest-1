@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { parseRoute } from "../src/state.js";
 const read = (file) => readFileSync("src/" + file, "utf8");
 const lessons = JSON.parse(read("lessons.json"));
@@ -31,13 +31,27 @@ test("各章の本文、図、確認方法と画面例がそろっている", ()
         assert.ok(
           section.rows.every((row) => row.length === 2 && row.every(Boolean)),
         );
-      if (section.image) {
-        assert.ok(existsSync("src/assets/" + section.image + ".webp"));
-        assert.ok(read("images.js").includes(section.image + ".webp"));
-        assert.ok(section.legend);
-      }
     }
   });
+});
+test("すべての手順と表だけの節に、説明付きの画面例がある", () => {
+  const files = new Set(readdirSync("src/assets/steps"));
+  for (const section of lessons.flatMap((lesson) => lesson.sections)) {
+    const steps = section.steps ?? [];
+    assert.ok(steps.length || section.image, section.heading);
+    for (const step of steps) assert.ok(step.text.trim());
+    for (const shot of section.image ? [...steps, section] : steps) {
+      assert.ok(shot.image && shot.legend.trim(), section.heading);
+      const file = shot.image + ".webp";
+      const data = readFileSync("src/assets/" + file);
+      assert.equal(data.toString("ascii", 8, 12), "WEBP", file);
+      assert.ok(shot.width > 0 && shot.height > 0, file);
+      if (file.startsWith("steps/"))
+        assert.ok(files.delete(file.slice(6)), file);
+      else assert.ok(read("images.js").includes(file), file);
+    }
+  }
+  assert.deepEqual([...files], []);
 });
 test("章と節の直リンク、従来の終了画面、無効なURL", () => {
   for (const lesson of lessons) {

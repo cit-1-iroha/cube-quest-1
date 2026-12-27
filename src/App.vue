@@ -7,7 +7,6 @@ import {
   Box,
   CheckCircle2,
   ChevronDown,
-  Expand,
   Keyboard,
   Link2,
   List,
@@ -18,6 +17,7 @@ import {
   X,
 } from "@lucide/vue";
 import MotionPlate from "./MotionPlate.vue";
+import ScreenShot from "./ScreenShot.vue";
 import lessons from "./lessons.json";
 import { images } from "./images";
 import { parseRoute } from "./state";
@@ -42,8 +42,8 @@ const canFull = document.fullscreenEnabled;
 function changeMotion(event) {
   paused.value = event.matches;
 }
-function showImage(section) {
-  expanded.value = section;
+function showImage(shot) {
+  expanded.value = shot;
   preview.value.showModal();
 }
 function syncFullscreen() {
@@ -155,7 +155,12 @@ onBeforeUnmount(() => {
             </h2>
             <p>{{ section.body }}</p>
             <ol v-if="section.steps">
-              <li v-for="step in section.steps" :key="step">{{ step }}</li>
+              <li v-for="step in section.steps" :key="step.image">
+                <div class="step">
+                  <p>{{ step.text }}</p>
+                  <ScreenShot :shot="step" @expand="showImage" />
+                </div>
+              </li>
             </ol>
             <div v-if="section.flow" class="flow">{{ section.flow }}</div>
             <table v-if="section.rows">
@@ -173,19 +178,11 @@ onBeforeUnmount(() => {
                 </tr>
               </tbody>
             </table>
-            <figure v-if="section.image">
-              <button
-                class="photo"
-                aria-label="画面例を拡大"
-                @click="showImage(section)"
-              >
-                <img
-                  :src="images[section.image]"
-                  :alt="section.legend"
-                /><Expand />
-              </button>
-              <figcaption>{{ section.legend }}</figcaption>
-            </figure>
+            <ScreenShot
+              v-if="section.image"
+              :shot="section"
+              @expand="showImage"
+            />
           </section>
           <figure v-if="i === 0">
             <MotionPlate :kind="lesson.kind" />
@@ -290,11 +287,10 @@ onBeforeUnmount(() => {
       @click="preview.close()"
     >
       <button class="close" aria-label="拡大を終了"><X /></button>
-      <img
-        v-if="expanded"
-        :src="images[expanded.image]"
-        :alt="expanded.legend"
-      />
+      <figure v-if="expanded">
+        <img :src="images[expanded.image]" :alt="expanded.legend" />
+        <figcaption>{{ expanded.legend }}</figcaption>
+      </figure>
     </dialog>
   </div>
 </template>

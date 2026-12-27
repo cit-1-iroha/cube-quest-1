@@ -208,7 +208,18 @@ li {
   padding-left: 4px;
 }
 li + li {
-  margin-top: 9px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48%;
+  gap: 18px;
+}
+.step figure,
+.preview figure {
+  margin: 0;
 }
 li::marker {
   color: var(--blue);
@@ -226,17 +237,25 @@ figcaption {
   line-height: 1.7;
   margin-top: 7px;
 }
+figcaption svg {
+  color: var(--blue);
+  margin-right: 6px;
+  vertical-align: -2px;
+}
 .photo {
-  position: relative;
   width: 100%;
   background: #f2f6fa;
   justify-content: center;
   cursor: zoom-in;
 }
 .photo img {
+  height: auto;
   max-height: 400px;
+  object-fit: contain;
 }
-.photo svg,
+.step img {
+  max-height: 240px;
+}
 .close {
   background: white;
   position: absolute;
@@ -396,13 +415,23 @@ dialog::backdrop {
   margin: 16px 0 4px;
 }
 .preview {
-  width: fit-content;
+  width: min(96vw, 1180px);
   cursor: zoom-out;
   max-width: 96vw;
 }
 .preview img {
-  max-height: 90dvh;
+  width: 100%;
+  max-height: 72dvh;
   object-fit: contain;
+  background: #18232f;
+}
+.preview figcaption {
+  padding: 10px 52px 10px 14px;
+  margin: 0;
+}
+.preview .close {
+  top: auto;
+  bottom: 5px;
 }
 .paused *,
 .paused *::before,
@@ -503,6 +532,10 @@ dialog::backdrop {
   }
   ol {
     padding-left: 1.35em;
+  }
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
   }
   table {
     font-size: 14px;

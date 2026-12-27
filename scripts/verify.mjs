@@ -6,7 +6,16 @@ assert.ok(
   !/<script[^>]*\ssrc=|<link[^>]*href="(?!data:)/.test(html),
   "External assets found",
 );
-assert.ok((html.match(/data:image\/webp/g) || []).length >= 9);
+const lessons = JSON.parse(readFileSync("src/lessons.json", "utf8"));
+const assets = new Set(["hero"]);
+for (const section of lessons.flatMap((lesson) => lesson.sections)) {
+  if (section.image) assets.add(section.image);
+  for (const step of section.steps ?? []) assets.add(step.image);
+}
+for (const asset of assets) {
+  const bytes = readFileSync("src/assets/" + asset + ".webp", "base64");
+  assert.ok(html.includes("data:image/webp;base64," + bytes), asset);
+}
 assert.ok(html.includes("ゲーム制作ノート"));
 assert.ok(existsSync("docs/.nojekyll"));
 const licenses = ["vue", "@lucide/vue"];

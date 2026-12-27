@@ -8,6 +8,11 @@ import play from "./assets/play.webp";
 import nav from "./assets/nav.webp";
 import move from "./assets/move.webp";
 
+const steps = import.meta.glob("./assets/steps/*.webp", {
+  eager: true,
+  import: "default",
+});
+
 export const images = {
   hero,
   target,
@@ -18,4 +23,10 @@ export const images = {
   play,
   nav,
   move,
+  ...Object.fromEntries(
+    Object.entries(steps).map(([path, src]) => [
+      path.slice("./assets/".length, -".webp".length),
+      src,
+    ]),
+  ),
 };
