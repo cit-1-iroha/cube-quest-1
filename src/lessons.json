@@ -3,6 +3,7 @@
     "id": 1,
     "name": "ワールドと当たり判定",
     "title": "岩・建物・木を配置してワールドを作る",
+    "cover": "./images/chapters/1.webp",
     "coverAlt": "岩の横を通って、木のそばにある建物の入口へ進みます。岩の表面に沿った緑の線が当たり判定です。",
     "kind": "world",
     "intro": "Fab から岩・建物・木を取り込み、キャラクターが歩き回れるワールドを作ります。岩は表面で足が止まるように、建物は入口を通れるように、木は枝の下を歩けるようにします。素材を配置し、形に合わせて当たり判定を設定してから、実際に歩いて通れる範囲を確かめます。",
@@ -14,28 +15,28 @@
         "steps": [
           {
             "text": "Unreal Engine 5 のプロジェクトブラウザで「ゲーム」から Third Person を選びます。Blueprint を選択し、バリアントを「なし」にして、EmberLab という名前で作成します。",
-            "image": "steps/1-1-1",
+            "image": "./images/steps/1-1-1.webp",
             "legend": "「ゲーム」で三人称を選び、右下でブループリントとバリアントを確認します。",
             "width": 1198,
             "height": 698
           },
           {
             "text": "「ファイル」メニューからレベルを L_Courtyard という名前で別名保存します。プレイを始める位置を示す Player Start の正面に、障害物のない平らな床を確保します。",
-            "image": "steps/1-1-2",
+            "image": "./images/steps/1-1-2.webp",
             "legend": "旗とコントローラーの印が Player Start です。矢印が開始時の正面です。",
             "width": 980,
             "height": 526
           },
           {
             "text": "▶ でプレイを開始し、画面内をクリックします。W・A・S・D で移動し、マウスで視点を変えます。カメラを動かさずに横へ歩き、キャラクターが進行方向に向く様子を確認します。Esc で終了します。",
-            "image": "steps/1-1-3",
+            "image": "./images/steps/1-1-3.webp",
             "legend": "キャラクターの背後から床を見渡せる状態で移動を試します。",
             "width": 970,
             "height": 552
           },
           {
             "text": "Ctrl ＋ Space でコンテンツドロワーを開き、Content 直下に Ember フォルダーを作ります。以降、自作する Blueprint はここに保存します。",
-            "image": "steps/1-1-4",
+            "image": "./images/steps/1-1-4.webp",
             "legend": "左上の「追加」からフォルダーを作ります。Fab から追加した素材と自作の Blueprint を分けて管理します。",
             "width": 796,
             "height": 244
@@ -48,28 +49,28 @@
         "steps": [
           {
             "text": "「ウィンドウ」から Fab を開いてサインインします。検索欄に rock と入力し、側面に凹凸がある岩を探します。無料で利用条件が合い、使っている Unreal Engine のバージョンに対応した素材を選びます。",
-            "image": "steps/1-2-1",
+            "image": "./images/steps/1-2-1.webp",
             "legend": "横から見た形が分かる岩を選ぶと、後で当たり判定を調整しやすくなります。",
             "width": 1046,
             "height": 588
           },
           {
             "text": "素材の詳細で対応形式を確認し、ライブラリに追加してから「プロジェクトに追加」を押します。同じ手順で building や house を検索し、入口が開いた建物を追加します。",
-            "image": "steps/1-2-2",
+            "image": "./images/steps/1-2-2.webp",
             "legend": "建物の例です。扉が壁に描かれているだけのモデルでは通り抜けられません。入口の奥に空間があるものを選びます。",
             "width": 982,
             "height": 402
           },
           {
             "text": "tree で検索し、一本ずつ配置できる木を追加します。幹がまっすぐで、枝の下に人が立てるものを選びます。",
-            "image": "steps/1-2-3",
+            "image": "./images/steps/1-2-3.webp",
             "legend": "素材の詳細で、木の立体モデルが含まれることを確認します。",
             "width": 896,
             "height": 436
           },
           {
             "text": "Ctrl ＋ Space でコンテンツドロワーを開きます。追加した各フォルダーで種類を Static Mesh に絞り、岩、建物、木のサムネイルを確認します。",
-            "image": "steps/1-2-4",
+            "image": "./images/steps/1-2-4.webp",
             "legend": "岩の例では、左がレベルに直接置けるスタティックメッシュです。サムネイルの下に種類が表示されます。",
             "width": 726,
             "height": 276
@@ -82,34 +83,34 @@
         "steps": [
           {
             "text": "建物の Static Mesh をコンテンツドロワーから床の上へドラッグします。E キーで回転に切り替え、青い輪をドラッグして入口を広場に向けます。",
-            "image": "steps/1-3-1",
+            "image": "./images/steps/1-3-1.webp",
             "legend": "建物の正面にある縦長の開口部が入口です。地面と入口の間に大きな段差ができない高さに合わせます。",
             "width": 984,
             "height": 560
           },
           {
             "text": "岩を広場の片側にドラッグします。岩を選んで W キーを押し、赤と緑の矢印で位置を、青い矢印で高さを調整します。岩の両側には人が歩ける幅を残します。",
-            "image": "steps/1-3-2",
+            "image": "./images/steps/1-3-2.webp",
             "legend": "黄色い輪郭が選択中の岩です。斜めから見て、岩の底が床から浮いていないことを確認します。",
             "width": 970,
             "height": 552
           },
           {
             "text": "広場を挟んで岩と向かい合う位置に木を置きます。根元を床に合わせ、建物の入口が枝で隠れない位置まで動かします。",
-            "image": "steps/1-3-3",
+            "image": "./images/steps/1-3-3.webp",
             "legend": "建物の横に木を配置した例です。上から見ると、幹と壁の間に残った通路の幅を確認できます。",
             "width": 976,
             "height": 542
           },
           {
             "text": "▶ でプレイし、キャラクターの身長と入口や岩の高さを比べます。Esc で戻り、大きさが合わない物を選んで R キーで拡大・縮小します。",
-            "image": "steps/1-3-4",
+            "image": "./images/steps/1-3-4.webp",
             "legend": "詳細パネルの「トランスフォーム」でも調整できます。縦横の比率を保つときは鍵を閉じてから倍率を変えます。",
             "width": 482,
             "height": 282
           }
         ],
-        "image": "steps/1-3-0",
+        "image": "./images/steps/1-3-0.webp",
         "legend": "斜め上から見た配置例です。手前の広場には、移動と射撃を試せる広さを残しています。",
         "width": 970,
         "height": 552
@@ -120,35 +121,35 @@
         "steps": [
           {
             "text": "コンテンツドロワーで岩の Static Mesh をダブルクリックします。スタティックメッシュエディタの表示メニューで Simple Collision（単純コリジョン）をオンにします。",
-            "image": "steps/1-4-1",
+            "image": "./images/steps/1-4-1.webp",
             "legend": "中央に岩だけを表示して確認します。すでに緑の線が形に沿っていて、歩いたときも自然に止まる場合は、その判定を使えます。",
             "width": 1134,
             "height": 802
           },
           {
             "text": "古い判定を作り直す場合は、上部の「コリジョン」から「コリジョンを除去」を選びます。緑の線が消えたら、同じメニューで「自動凸型コリジョン」を開きます。最初から判定がない場合は、除去の操作を省きます。",
-            "image": "steps/1-4-2",
+            "image": "./images/steps/1-4-2.webp",
             "legend": "メニュー下部にある Auto Convex Collision が自動生成の項目です。古い形が残っていると、追加した判定と重なります。",
             "width": 356,
             "height": 472
           },
           {
             "text": "「凸型分解」で、まずはハルカウントを8、最大頂点数を16、ハル精度を100000にします。「適用」を押し、計算が終わるのを待ちます。",
-            "image": "steps/1-4-3",
+            "image": "./images/steps/1-4-3.webp",
             "legend": "岩の一部分を包む立体をハルと呼びます。ハルカウントは立体の数の上限、最大頂点数は一つの立体に使える頂点の数、ハル精度は岩の形をどこまで細かく解析するかを決めます。",
             "width": 406,
             "height": 208
           },
           {
             "text": "視点を回して、地面に近い部分と張り出した部分を見ます。歩けるはずのくぼみを判定が塞いでいたら、ハルカウントを少し増やして再度適用します。",
-            "image": "steps/1-4-4",
+            "image": "./images/steps/1-4-4.webp",
             "legend": "緑の線は岩の衝突判定です。線が岩の外側に大きく張り出すと、キャラクターは岩に触れる前に止まります。",
             "width": 998,
             "height": 536
           },
           {
             "text": "横からも確認し、足元の輪郭に緑の線が沿ったら Ctrl ＋ S で保存します。レベルに戻って岩を選び、詳細パネルの Collision Presets を BlockAll にします。これで岩がキャラクターや弾の移動を遮ります。",
-            "image": "steps/1-4-5",
+            "image": "./images/steps/1-4-5.webp",
             "legend": "小さな凹凸をすべて再現する必要はありません。近づいたときに自然な位置で止まる範囲で、形をシンプルに保ちます。",
             "width": 960,
             "height": 516
@@ -161,21 +162,21 @@
         "steps": [
           {
             "text": "建物の Static Mesh を開き、右側の詳細パネルで Collision Complexity を探します。開口部の幅や高さに、キャラクターが通れる余裕があることも確認します。",
-            "image": "steps/1-5-1",
+            "image": "./images/steps/1-5-1.webp",
             "legend": "右側の「コリジョン」に判定方法の設定があります。建物が壁ごとの部品に分かれている場合は、入口のある部品を開きます。",
             "width": 1218,
             "height": 434
           },
           {
             "text": "Collision Complexity を Use Complex Collision As Simple に変更し、保存します。レベル上の建物の Collision Presets は BlockAll にします。",
-            "image": "steps/1-5-2",
+            "image": "./images/steps/1-5-2.webp",
             "legend": "一覧の一番下を選びます。通常の移動判定にもメッシュの三角形を使う設定です。この設定にした建物自体は物理シミュレーションで動かせません。",
             "width": 402,
             "height": 148
           },
           {
             "text": "プレイを開始し、入口の横の壁に向かって歩きます。そこで止まることを確かめてから、入口の中央に移動して建物の中へ進みます。",
-            "image": "steps/1-5-3",
+            "image": "./images/steps/1-5-3.webp",
             "legend": "入口で止まる場合は、足元の段差、入口の幅、別の壁や扉が重なっていないかを確認します。",
             "width": 970,
             "height": 552
@@ -188,21 +189,21 @@
         "steps": [
           {
             "text": "木の Static Mesh を開いて Simple Collision を表示します。幹に判定があればそのまま使えます。枝葉まで広がった判定は除去します。新しく作るときは「コリジョン」から「カプセル単純化コリジョンを追加」を選びます。",
-            "image": "steps/1-6-1",
+            "image": "./images/steps/1-6-1.webp",
             "legend": "岩と木で共通のメニューです。画面例ではカプセルを追加する項目が青く表示されています。",
             "width": 356,
             "height": 218
           },
           {
             "text": "調整するカプセルを選び、W で幹の中心に移します。R で幅を幹の太さに合わせ、下端を地面まで伸ばします。保存後、配置した木の Collision Presets を BlockAll にします。",
-            "image": "steps/1-6-2",
+            "image": "./images/steps/1-6-2.webp",
             "legend": "プレイ中に幹のそばまで歩いた例です。葉の下を通れて、幹に触れた位置で止まる大きさに合わせます。",
             "width": 970,
             "height": 552
           },
           {
             "text": "同じ木をもう一本置くには、レベルで木を選び、Alt キーを押しながら移動の矢印をドラッグします。木と建物の間を歩けるように位置を調整します。",
-            "image": "steps/1-6-3",
+            "image": "./images/steps/1-6-3.webp",
             "legend": "同じ Static Mesh を使う木には、調整済みの幹の判定が適用されます。",
             "width": 970,
             "height": 552
@@ -215,21 +216,21 @@
         "steps": [
           {
             "text": "岩の正面まで歩き、側面に沿って回り込みます。手前で止まる場合は緑の線の張り出しを、通り抜ける場合は当たり判定と Collision Presets を確認します。",
-            "image": "steps/1-7-1",
+            "image": "./images/steps/1-7-1.webp",
             "legend": "岩を横から見て、キャラクターの足元と岩との距離を確かめます。",
             "width": 970,
             "height": 552
           },
           {
             "text": "木の下を抜けて建物の中まで歩き、入口からもう一度外へ出ます。向きを変えたときも壁や幹に引っかからないことを確認します。",
-            "image": "steps/1-7-2",
+            "image": "./images/steps/1-7-2.webp",
             "legend": "建物の内側からも壁にぶつかる位置と入口の幅を確認します。",
             "width": 970,
             "height": 552
           },
           {
             "text": "Esc で編集に戻り、「すべて保存」を実行します。L_Courtyard を開き直し、Player Start から広場へ移動できることを確認します。",
-            "image": "steps/1-7-3",
+            "image": "./images/steps/1-7-3.webp",
             "legend": "キャラクターの目線に近い高さから見たワールドです。別の場所に岩や木を増やすときも、配置した後に歩いて通路の幅と当たり判定を確かめます。",
             "width": 970,
             "height": 552
@@ -244,6 +245,7 @@
     "id": 2,
     "name": "弾が飛ぶ仕組み",
     "title": "炎の弾が飛ぶ仕組み",
+    "cover": "./images/chapters/2.webp",
     "coverAlt": "プレイヤーの手を離れた炎の弾が、白い箱に向かって進みます。",
     "kind": "flight",
     "intro": "第1章で作ったワールドに、炎の弾を撃つアクションを加えます。左クリックした瞬間に発射方向が決まり、その後は弾自身が直進します。キャラクターが振り向いても、すでに撃った弾の向きは変わりません。",
@@ -255,21 +257,21 @@
         "steps": [
           {
             "text": "左クリックを受け取ると、キャラクターの Blueprint が Spawn Actor from Class を実行します。この処理に弾のクラス、発射口の位置と向きを指定すると、その位置に新しい弾が現れます。",
-            "image": "steps/2-1-1",
+            "image": "./images/steps/2-1-1.webp",
             "legend": "白い線は処理の順番を示します。左のクリック入力から右の弾を作る処理へと続きます。",
             "width": 408,
             "height": 184
           },
           {
             "text": "弾の移動を担当する部品が Projectile Movement です。経過時間と速度から弾の次の位置を計算します。例えば毎秒10 mで直進する弾は、発射から0.5秒で5 m進みます。",
-            "image": "steps/2-1-2",
+            "image": "./images/steps/2-1-2.webp",
             "legend": "続けて撃つと、先に撃った弾が進んでいる間に、次の弾が発射口から飛び出します。",
             "width": 968,
             "height": 552
           },
           {
             "text": "弾は物体にぶつかると、その相手にダメージを通知して消えます。何にも当たらなかった弾も、発射から2秒たつと消えるように設定します。",
-            "image": "steps/2-1-3",
+            "image": "./images/steps/2-1-3.webp",
             "legend": "ここでは完成時の炎を示しています。第4章では動きを確認しやすい白い球を使い、第8章で炎を重ねます。",
             "width": 970,
             "height": 552
@@ -282,14 +284,14 @@
         "steps": [
           {
             "text": "「ウィンドウ」から Fab を開き、下表の検索語で炎と効果音を探します。使っている Unreal Engine に対応する無料素材の利用条件を確認し、ライブラリに登録して「プロジェクトに追加」を押します。",
-            "image": "steps/2-2-1",
+            "image": "./images/steps/2-2-1.webp",
             "legend": "炎の素材の詳細です。右側の「プロジェクトに追加」を使います。",
             "width": 990,
             "height": 454
           },
           {
             "text": "コンテンツドロワーで追加されたフォルダーを開きます。種類のフィルターを使って、下表の素材がそろっていることを確認します。後の章で使うので、各フォルダーの名前を控えておきます。",
-            "image": "steps/2-2-2",
+            "image": "./images/steps/2-2-2.webp",
             "legend": "追加が終わると、素材をサムネイルから確認できます。",
             "width": 1180,
             "height": 364
@@ -319,6 +321,7 @@
     "id": 3,
     "name": "命中を知らせる標的",
     "title": "弾が当たると「命中」と表示する箱を作る",
+    "cover": "./images/chapters/3.webp",
     "coverAlt": "白い弾が箱に当たると、箱の上に星の合図が出ます。",
     "kind": "hit",
     "intro": "箱に弾が当たったことを、画面左上の「命中」という表示で確認できるようにします。体力を減らすときに使うダメージ通知を、ここでは文字を表示する合図にします。箱は当たっても消えないので、繰り返し試せます。",
@@ -330,34 +333,34 @@
         "steps": [
           {
             "text": "Ember フォルダーの空白を右クリックし、「ブループリントクラス」から Actor を選び、BP_Target と名付けます。ダブルクリックで開きます。",
-            "image": "steps/3-1-1",
+            "image": "./images/steps/3-1-1.webp",
             "legend": "親クラスの選択画面です。静止する箱は Actor を選びます。",
             "width": 652,
             "height": 378
           },
           {
             "text": "「コンポーネント」の「追加」で Static Mesh を選び、詳細の Static Mesh 欄に基本形状の Cube を指定します。追加した部品を DefaultSceneRoot の上にドラッグして、箱の位置の基準となるルートにします。",
-            "image": "steps/3-1-2",
+            "image": "./images/steps/3-1-2.webp",
             "legend": "左の部品一覧と、右のメッシュ選択欄を見比べます。",
             "width": 1240,
             "height": 554
           },
           {
             "text": "Cube を選び、詳細の Collision Presets を BlockAllDynamic にします。コンパイルして保存します。",
-            "image": "steps/3-1-3",
+            "image": "./images/steps/3-1-3.webp",
             "legend": "一覧から BlockAllDynamic を選びます。第4章で作る弾の移動を箱の表面で止めるための設定です。",
             "width": 336,
             "height": 210
           },
           {
             "text": "BP_Target をレベルへドラッグし、開始位置の正面約10 mに置きます。標準の箱は一辺が100 cmなので、中心を床から50 cmの高さにすると底面が床にそろいます。",
-            "image": "steps/3-1-4",
+            "image": "./images/steps/3-1-4.webp",
             "legend": "配置した箱の上下の矢印で高さを合わせます。",
             "width": 976,
             "height": 558
           }
         ],
-        "image": "target",
+        "image": "./images/target.webp",
         "legend": "基本形状のキューブを選択した画面です。中心が位置の基準になるので、床に半分埋まるときは高さを見直します。",
         "width": 686,
         "height": 570
@@ -368,28 +371,28 @@
         "steps": [
           {
             "text": "BP_Target を開き、「マイブループリント」の EventGraph をダブルクリックします。",
-            "image": "steps/3-2-1",
+            "image": "./images/steps/3-2-1.webp",
             "legend": "この画面では、処理を表す部品を「ノード」、線をつなぐ端子を「ピン」と呼びます。",
             "width": 342,
             "height": 206
           },
           {
             "text": "空白を右クリックし、Event AnyDamage を検索して追加します。右上にある白い三角形が、通知を受けたときに次の処理を呼ぶ実行ピンです。",
-            "image": "steps/3-2-2",
+            "image": "./images/steps/3-2-2.webp",
             "legend": "緑の Damage ピンからは数値を取り出せます。今回は白い実行ピンだけを使います。",
             "width": 278,
             "height": 230
           },
           {
             "text": "白いピンから空白まで線を引いて Print String を検索します。In String に「命中」と入力します。",
-            "image": "steps/3-2-3",
+            "image": "./images/steps/3-2-3.webp",
             "legend": "ピンから線を引いて検索すると、選んだノードに白い実行線がつながります。",
             "width": 464,
             "height": 464
           },
           {
             "text": "クラスのデフォルトで Can Be Damaged がオンになっていることを確認し、コンパイルして保存します。",
-            "image": "steps/3-2-4",
+            "image": "./images/steps/3-2-4.webp",
             "legend": "箱がダメージを受け取れる状態です。チェックを外すと次のテストで通知が届きません。",
             "width": 418,
             "height": 74
@@ -403,21 +406,21 @@
         "steps": [
           {
             "text": "プレイ開始時に実行される Event BeginPlay の白いピンから Apply Damage を追加します。Get a Reference to Self を検索して Damaged Actor につなぎ、Base Damage に1.0を入力します。",
-            "image": "steps/3-3-1",
+            "image": "./images/steps/3-3-1.webp",
             "legend": "Self はこの処理を実行している箱自身を指します。テストでは青い入力ピンに Self をつなぎます。",
             "width": 330,
             "height": 270
           },
           {
             "text": "コンパイルしてプレイし、開始直後に「命中」と一度出ることを確認します。Esc で終了します。",
-            "image": "steps/3-3-2",
+            "image": "./images/steps/3-3-2.webp",
             "legend": "箱はそのまま残ります。画面左上の短い表示を確認します。",
             "width": 970,
             "height": 552
           },
           {
             "text": "テスト用の Apply Damage と Self を削除します。Event AnyDamage から Print String への配線を残し、コンパイルして保存します。もう一度プレイし、開始時に文字が出ないことを確認します。",
-            "image": "steps/3-3-3",
+            "image": "./images/steps/3-3-3.webp",
             "legend": "上部のコンパイルと保存の位置です。作業中のタブが BP_Target か確認してから押します。",
             "width": 360,
             "height": 92
@@ -433,6 +436,7 @@
     "id": 4,
     "name": "弾の構造と初速",
     "title": "白い球を一定の速さで飛ばす",
+    "cover": "./images/chapters/4.webp",
     "coverAlt": "飛んでいる白い球が、砂時計のそばで小さな紙片になって消えます。",
     "kind": "range",
     "intro": "毎秒10 mで直進し、2秒後に消える弾を作ります。画面に表示する白い球に、同じ大きさの球形の当たり判定を重ねます。この二つを一緒に動かすと、弾が見える位置と実際に当たる位置が一致します。",
@@ -444,34 +448,34 @@
         "steps": [
           {
             "text": "Ember フォルダーに Actor を親とする Blueprint クラスを作り、BP_Ember と名付けます。Sphere Collision を追加して DefaultSceneRoot の上にドラッグします。Sphere Radius を10、Mobility を Movable にします。",
-            "image": "steps/4-1-1",
+            "image": "./images/steps/4-1-1.webp",
             "legend": "中央の線が半径10 cmの当たり判定を示します。この段階ではまだ白い球は表示されません。",
             "width": 1240,
             "height": 444
           },
           {
             "text": "Sphere Collision の Collision Presets を BlockAllDynamic にし、Simulate Physics をオフにします。壁や標的でも、弾の種類を表す WorldDynamic に対する応答を Block にします。",
-            "image": "steps/4-1-2",
+            "image": "./images/steps/4-1-2.webp",
             "legend": "球の衝突プリセットを開き、BlockAllDynamic を選びます。",
             "width": 440,
             "height": 276
           },
           {
             "text": "Sphere Collision を選んで Static Mesh を追加し、基本形状の Sphere を指定します。相対位置はすべて0、各軸のスケールは0.2にします。衝突は親だけで調べるので、表示用の球は NoCollision にします。",
-            "image": "steps/4-1-3",
+            "image": "./images/steps/4-1-3.webp",
             "legend": "球の子に表示用メッシュを足すと、中央に白い球が現れます。",
             "width": 1240,
             "height": 498
           },
           {
             "text": "「追加」から Projectile Movement を検索して追加します。この部品を選択すると、次の表にある初速や重力の設定を編集できます。",
-            "image": "steps/4-1-4",
+            "image": "./images/steps/4-1-4.webp",
             "legend": "左の一覧で ProjectileMovement を選び、右の詳細パネルで値を入力します。",
             "width": 378,
             "height": 212
           }
         ],
-        "image": "projectile",
+        "image": "./images/projectile.webp",
         "legend": "左に球と子のメッシュ、右に初速の設定があります。録画では検索欄に「ini」を入れて初期値の項目を絞り込んでいます。",
         "width": 1536,
         "height": 654
@@ -493,7 +497,7 @@
           ["Projectile Gravity Scale", "0にして高さを一定に保ちます。"],
           ["Should Bounce", "オフにして、最初の衝突で停止させます。"]
         ],
-        "image": "steps/4-2-0",
+        "image": "./images/steps/4-2-0.webp",
         "legend": "「ini」で絞り込むと、初速1000とローカル座標のチェック欄が並びます。",
         "width": 498,
         "height": 184
@@ -504,27 +508,27 @@
         "steps": [
           {
             "text": "コンパイルして保存し、BP_Ember をレベルに一つだけ置きます。床から約1 m浮かせ、前方に十分な空間を確保します。",
-            "image": "steps/4-3-1",
+            "image": "./images/steps/4-3-1.webp",
             "legend": "飛行中の球の高さの目安です。仮置きする球は一つで、地面から離しておきます。",
             "width": 398,
             "height": 268
           },
           {
             "text": "プレイして、球の進む向きと消えるタイミングを確認します。Esc で停止し、レベル上の弾を選んで E を押します。青い Z 軸の周りに90度回し、もう一度プレイします。",
-            "image": "steps/4-3-2",
+            "image": "./images/steps/4-3-2.webp",
             "legend": "回転ツールの操作例です。画面例では箱を選んでいますが、この実験では BP_Ember を回転させます。",
             "width": 690,
             "height": 466
           },
           {
             "text": "停止してレベル上のテスト用の球を削除します。以後は発射するたびに同じクラスから弾を作ります。",
-            "image": "steps/4-3-3",
+            "image": "./images/steps/4-3-3.webp",
             "legend": "仮置きの球を削除したら、プレイ前の空間に球が残っていないか確認します。",
             "width": 968,
             "height": 552
           }
         ],
-        "image": "steps/4-3-0",
+        "image": "./images/steps/4-3-0.webp",
         "legend": "クラスのデフォルトで Initial Life Span を2.0にした状態です。",
         "width": 434,
         "height": 130
@@ -537,6 +541,7 @@
     "id": 5,
     "name": "左クリックで発射",
     "title": "キャラクターの正面から弾を撃つ",
+    "cover": "./images/chapters/5.webp",
     "coverAlt": "左クリックで、キャラクターが指を向けた正面へ白い球を撃ち出します。",
     "kind": "flight",
     "intro": "キャラクターの正面に、発射口の位置と向きを示す矢印を取り付けます。左クリックした瞬間の矢印の位置に弾を作り、矢印の向きに飛ばします。歩いたり振り向いたりすると、次の弾の発射位置と方向も変わります。",
@@ -548,21 +553,21 @@
         "steps": [
           {
             "text": "イベントグラフの空白を右クリックし、Left Mouse Button のキーイベントを追加します。Pressed の白いピンから Print String を作り、「発射入力」と表示します。",
-            "image": "steps/5-1-1",
+            "image": "./images/steps/5-1-1.webp",
             "legend": "イベントグラフでキー名を検索しています。左ボタンのイベントを選びます。",
             "width": 538,
             "height": 428
           },
           {
             "text": "コンパイルしてプレイし、長押しと短いクリックを比較します。Pressed は押し始めた瞬間に一度だけ実行されます。",
-            "image": "steps/5-1-2",
+            "image": "./images/steps/5-1-2.webp",
             "legend": "イベントを選択したときの Input Key で「マウスの左ボタン」を確認します。",
             "width": 378,
             "height": 208
           },
           {
             "text": "確認したら停止し、テスト用の Print String を削除します。作ったキーイベントを次の発射処理に使います。",
-            "image": "steps/5-1-3",
+            "image": "./images/steps/5-1-3.webp",
             "legend": "残すキーイベントです。上側の Pressed が押し始めの出力です。",
             "width": 264,
             "height": 152
@@ -575,21 +580,21 @@
         "steps": [
           {
             "text": "「コンポーネント」で Capsule Component を選び、Arrow を追加して Muzzle と名付けます。",
-            "image": "steps/5-2-1",
+            "image": "./images/steps/5-2-1.webp",
             "legend": "Capsule Component と既存の Arrow の位置です。Muzzle はカプセルの下に新しく追加します。",
             "width": 374,
             "height": 260
           },
           {
             "text": "相対位置を X 80、Y 0、Z 10、回転をすべて0、スケールをすべて1にします。矢印の根元がプレイヤーのカプセルの外に出て、前を向いているか確認します。",
-            "image": "steps/5-2-2",
+            "image": "./images/steps/5-2-2.webp",
             "legend": "真横から見たカプセルと前方を指す矢印の例です。発射口の根元はカプセルの外へ出します。",
             "width": 402,
             "height": 348
           },
           {
             "text": "Muzzle をイベントグラフにドラッグし、出力から Get World Transform を作ります。相対位置の X 80 は体の中心から前方へ80 cmという意味です。Get World Transform で、レベル全体を基準にした発射口の位置と向きを取得します。",
-            "image": "steps/5-2-3",
+            "image": "./images/steps/5-2-3.webp",
             "legend": "生成ノードのオレンジ色の入力が Spawn Transform です。ここに Get World Transform の戻り値をつなぎます。",
             "width": 256,
             "height": 166
@@ -615,7 +620,7 @@
             "白い実行ピンのある Is Valid を追加します。生成した弾を示す Return Value を Input Object に、生成ノードの白い出力を Is Valid の白い入力につなぎます。"
           ]
         ],
-        "image": "spawn",
+        "image": "./images/spawn.webp",
         "legend": "録画の左クリックと生成ノードの接続例です。Class は今回作った BP_Ember を選び、追加のピンは表に合わせます。",
         "width": 612,
         "height": 258
@@ -626,14 +631,14 @@
         "steps": [
           {
             "text": "体の向きを保ったままカメラだけを横に回して撃ちます。弾は体の正面へ進みます。次に箱を画面の中央に入れ、W で一歩踏み出して体を箱に向けてから撃ちます。",
-            "image": "steps/5-4-1",
+            "image": "./images/steps/5-4-1.webp",
             "legend": "カメラを地面近くまで下げた例です。カメラの上下と球が進む高さを見比べます。",
             "width": 968,
             "height": 552
           },
           {
             "text": "開けた場所で撃つと「生成成功」と出ます。次に厚い壁に近づき、Muzzle が壁に埋まる位置で撃ちます。「生成失敗」と出た場合、弾は作られていません。",
-            "image": "steps/5-4-2",
+            "image": "./images/steps/5-4-2.webp",
             "legend": "箱のすぐ手前に立った状態です。厚い壁にも近づき、発射口の位置を比較します。",
             "width": 970,
             "height": 552
@@ -648,6 +653,7 @@
     "id": 6,
     "name": "命中とダメージ",
     "title": "弾が当たった相手にダメージを通知する",
+    "cover": "./images/chapters/6.webp",
     "coverAlt": "白い弾が当たった箱から信号が出て、隣の壁は反応しません。",
     "kind": "hit",
     "intro": "弾が止まったときの記録には、ぶつかった相手と接触した場所が含まれます。この記録から相手を取り出し、Apply Damage で通知を送ります。第3章で作った箱に当たると、画面に「命中」と表示されます。",
@@ -659,14 +665,14 @@
         "steps": [
           {
             "text": "On Projectile Stop の Hit Result から Break Hit Result を作り、下の矢印でピンを展開します。Hit Actor はぶつかった相手、Impact Point は相手の表面に触れた位置です。",
-            "image": "steps/6-1-1",
+            "image": "./images/steps/6-1-1.webp",
             "legend": "録画の On Component Hit では、衝突の記録が Hit から出ます。ここでは配線図の On Projectile Stop を使います。",
             "width": 234,
             "height": 218
           },
           {
             "text": "Hit Actor から白い実行ピンのある Is Valid を追加し、On Projectile Stop の白線を実行入力につなぎます。相手がある場合にだけ次の処理へ進みます。",
-            "image": "steps/6-1-2",
+            "image": "./images/steps/6-1-2.webp",
             "legend": "青い Other Actor は衝突相手です。今回は Break Hit Result の Hit Actor から相手を取り出し、Is Valid を経由します。",
             "width": 384,
             "height": 132
@@ -680,14 +686,14 @@
         "steps": [
           {
             "text": "Is Valid の成功側から Apply Damage を追加します。ピンは下表のとおりに設定します。",
-            "image": "steps/6-2-1",
+            "image": "./images/steps/6-2-1.webp",
             "legend": "青い線は相手、白い線は実行順です。今回は相手が有効なことを確認してから実行します。",
             "width": 390,
             "height": 232
           },
           {
             "text": "Apply Damage の後に Destroy Actor を置き、Target は Self にします。相手が見つからなかった場合も弾を消すため、Is Not Valid にも別の Destroy Actor をつなぎます。BP_Ember をコンパイルして保存します。",
-            "image": "steps/6-2-2",
+            "image": "./images/steps/6-2-2.webp",
             "legend": "Destroy Actor の Target が Self なら、消えるのはこの処理を持つ弾です。",
             "width": 212,
             "height": 158
@@ -717,14 +723,14 @@
         "steps": [
           {
             "text": "同じ箱にもう一度撃ちます。押すたびに一発だけ出て、当たるたびに「命中」が一度だけ表示されることを確認します。",
-            "image": "steps/6-3-1",
+            "image": "./images/steps/6-3-1.webp",
             "legend": "白い箱と背後の壁を交互に狙い、同じ場所から結果を比較します。",
             "width": 970,
             "height": 552
           },
           {
             "text": "最後に、正面に20 m以上の空間がある場所で撃ちます。何にも当たらずに飛んだ弾は、第4章で設定した寿命の2秒が過ぎると消えます。",
-            "image": "steps/6-3-2",
+            "image": "./images/steps/6-3-2.webp",
             "legend": "壁や床に当たらない高さと向きで撃ち、弾が消えるまでの時間を確かめます。",
             "width": 968,
             "height": 552
@@ -739,6 +745,7 @@
     "id": 7,
     "name": "弾道と射程の実験",
     "title": "弾の速さと寿命で射程を調整する",
+    "cover": "./images/chapters/7.webp",
     "coverAlt": "まっすぐ飛ぶ球は箱に届き、下へ曲がった球は手前の床に落ちます。",
     "kind": "range",
     "intro": "一定の速さで直進する弾の射程は、速さと寿命の積で決まります。寿命が2秒なら、毎秒10 mの弾は20 m、毎秒5 mの弾は10 m進みます。15 m先に箱を置くと、速さを変えた結果が命中の有無に表れます。",
@@ -750,21 +757,21 @@
         "steps": [
           {
             "text": "発射口から約1,500 cm先に箱を置きます。初速1000、寿命2秒で撃ち、「生成成功」から約1.5秒後に「命中」と出ることを確認します。",
-            "image": "steps/7-1-1",
+            "image": "./images/steps/7-1-1.webp",
             "legend": "標的とプレイヤーの間に岩が入らない位置から撃ちます。",
             "width": 970,
             "height": 552
           },
           {
             "text": "BP_Ember の Initial Speed だけを500に下げ、コンパイルしてもう一度撃ちます。弾は10 m進んで消えるため、「生成成功」と出ても「命中」は出ません。",
-            "image": "steps/7-1-2",
+            "image": "./images/steps/7-1-2.webp",
             "legend": "この Initial Speed を1000から500へ変更して試します。",
             "width": 444,
             "height": 124
           },
           {
             "text": "初速を500に保ち、Initial Life Span を4秒に延ばして撃ちます。弾は毎秒5 mで進むので、3秒後には15 m先の箱に届きます。",
-            "image": "steps/7-1-3",
+            "image": "./images/steps/7-1-3.webp",
             "legend": "「ini」で寿命を検索した画面です。録画は3秒です。実験では4秒に延ばします。",
             "width": 388,
             "height": 176
@@ -789,7 +796,7 @@
             "Projectile Gravity Scale は0、Should Bounce はオフ、Initial Speed と Max Speed は1000、Initial Life Span は2.0にします。"
           ]
         ],
-        "image": "steps/7-2-0",
+        "image": "./images/steps/7-2-0.webp",
         "legend": "「grav」で重力の倍率を探せます。図は直進する基準値の0です。",
         "width": 504,
         "height": 180
@@ -800,14 +807,14 @@
         "steps": [
           {
             "text": "毎秒10 mの弾が10 m先まで進むには約1秒かかります。その間、毎秒2 mで真横に進む敵は約2 m移動します。敵が同じ速さで進み続ける場合は、今いる位置から進行方向に約2 m先を狙います。",
-            "image": "steps/7-3-1",
+            "image": "./images/steps/7-3-1.webp",
             "legend": "白い球が敵です。敵が横に動く場合は、弾が届く頃の位置を予測します。",
             "width": 970,
             "height": 552
           },
           {
             "text": "敵が正面から近づくと、弾と敵の両方が距離を縮めます。同じ距離から撃っても、静止した箱を撃ったときより早く当たります。第12章でこの時間差を確かめます。",
-            "image": "steps/7-3-2",
+            "image": "./images/steps/7-3-2.webp",
             "legend": "箱と球を横に並べて、停止している標的と接近する敵を比較します。",
             "width": 970,
             "height": 552
@@ -822,6 +829,7 @@
     "id": 8,
     "name": "炎のエフェクト",
     "title": "弾の当たり判定に炎を重ねる",
+    "cover": "./images/chapters/8.webp",
     "coverAlt": "白い球の当たり判定を囲むように炎が広がり、後ろへ長い尾を引きます。",
     "kind": "flight",
     "intro": "白い球に炎のエフェクトを取り付けます。弾が当たったかどうかは、引き続き半径10 cmの Sphere Collision で調べます。炎を大きくしたり、尾を長くしたりしても、弾が通り抜けられる隙間の幅は変わりません。",
@@ -833,27 +841,27 @@
         "steps": [
           {
             "text": "BP_Ember の Sphere Collision を選択し、「追加」から Niagara Particle System Component を加えます。名前を Flame にして、System Asset に炎を指定します。",
-            "image": "steps/8-1-1",
+            "image": "./images/steps/8-1-1.webp",
             "legend": "Sphere の下に Niagara と表示用の球が並びます。教材では Niagara に Flame と名前を付けます。",
             "width": 366,
             "height": 204
           },
           {
             "text": "相対位置と回転をすべて0にして、Auto Activate をオンにします。球の中心と炎の明るい部分が重なるように、Flame のスケールだけを変えます。",
-            "image": "steps/8-1-2",
+            "image": "./images/steps/8-1-2.webp",
             "legend": "「アクティベーション」の Auto Activate にチェックが入っていれば、生成と同時に炎が出ます。",
             "width": 386,
             "height": 194
           },
           {
             "text": "炎の尾が進行方向に伸びる場合は、Flame の相対回転だけを調整し、尾を後ろに向けます。Muzzle の向きや弾の移動設定はそのままにします。",
-            "image": "steps/8-1-3",
+            "image": "./images/steps/8-1-3.webp",
             "legend": "設定した炎のサムネイルです。回転を調整するには詳細の検索欄を空にします。",
             "width": 394,
             "height": 212
           }
         ],
-        "image": "fire",
+        "image": "./images/fire.webp",
         "legend": "中庭で炎を発射した画面です。発射した直後の火花と、すでに標的へ向かっている弾の位置を見比べます。",
         "width": 978,
         "height": 550
@@ -864,21 +872,21 @@
         "steps": [
           {
             "text": "同じ位置から撃って「命中」が出ることを確認します。次に、弾が箱の右脇を通るまで狙いを少しずつ右にずらします。初めて外れたときの立ち位置と体の向きを覚えておきます。",
-            "image": "steps/8-2-1",
+            "image": "./images/steps/8-2-1.webp",
             "legend": "右端を狙うときは、手前の岩と箱の縁の両方が見える位置に立ちます。",
             "width": 970,
             "height": 552
           },
           {
             "text": "Flame のスケールだけを2倍にし、先ほど外れた位置と向きで撃ちます。炎の端が箱に重なっても、球が触れていなければ「命中」は出ません。",
-            "image": "steps/8-2-2",
+            "image": "./images/steps/8-2-2.webp",
             "legend": "Niagara を選んだときの拡大・縮小です。鍵を閉じると縦横比を保てます。",
             "width": 384,
             "height": 140
           },
           {
             "text": "Flame のスケールを元に戻します。炎の明るい部分が球より大きすぎる場合は、球の中心を狙いやすい大きさに調整します。",
-            "image": "steps/8-2-3",
+            "image": "./images/steps/8-2-3.webp",
             "legend": "火花の外側と明るい中心を見比べ、弾の位置を判別しやすい大きさに戻します。",
             "width": 970,
             "height": 552
@@ -893,6 +901,7 @@
     "id": 9,
     "name": "動く敵の設計",
     "title": "一発で倒せる球形の敵を作る",
+    "cover": "./images/chapters/9.webp",
     "coverAlt": "静止した白い箱と、動く球形の敵が並んでいます。水色の輪は敵の当たり判定を表します。",
     "kind": "defeat",
     "intro": "歩行機能を備えた Character を使って、球形の敵を作ります。この章では敵の大きさと移動速度を設定し、静止した状態で炎を一発当てると消えるようにします。プレイヤーを追いかける処理は次の章で追加します。",
@@ -904,27 +913,27 @@
         "steps": [
           {
             "text": "Capsule Component の Capsule Radius を45、Capsule Half Height を50にします。衝突プリセットは Pawn を基準にし、WorldDynamic を Block にします。",
-            "image": "steps/9-1-1",
+            "image": "./images/steps/9-1-1.webp",
             "legend": "Character を開いた直後です。中央の矢印は正面、周囲の薄い線はカプセルの輪郭です。",
             "width": 314,
             "height": 318
           },
           {
             "text": "カプセルの子に Static Mesh を追加し、基本形状の Sphere を指定します。相対位置をすべて0、各軸のスケールを0.9にすると、半径45 cmの球がカプセルの幅に収まります。球の Collision Presets は NoCollision にします。",
-            "image": "steps/9-1-2",
+            "image": "./images/steps/9-1-2.webp",
             "legend": "球とカプセルの中心を重ねます。録画の例よりカプセルを短くし、球の高さに合わせます。",
             "width": 666,
             "height": 514
           },
           {
             "text": "Character Movement の Max Walk Speed を200にします。これで敵の歩行速度の上限は毎秒200 cm、つまり毎秒2 mになります。",
-            "image": "steps/9-1-3",
+            "image": "./images/steps/9-1-3.webp",
             "legend": "一覧下部の Character Movement を選んでから、詳細で Max Walk Speed を検索します。",
             "width": 378,
             "height": 260
           }
         ],
-        "image": "play",
+        "image": "./images/play.webp",
         "legend": "手前の白い球が移動する敵、奥の箱が静止した標的です。形で区別すると、同じ弾で両方を検証できます。",
         "width": 978,
         "height": 550
@@ -935,21 +944,21 @@
         "steps": [
           {
             "text": "BP_Chaser を開き、クラスのデフォルトで Can Be Damaged がオンになっているか確認します。",
-            "image": "steps/9-2-1",
+            "image": "./images/steps/9-2-1.webp",
             "legend": "Can Be Damaged は「アクタ」の中にあります。敵のクラスでもオンにします。",
             "width": 424,
             "height": 96
           },
           {
             "text": "イベントグラフに Event AnyDamage を追加します。白い実行ピンから Destroy Actor を作り、Target は Self のままにします。",
-            "image": "steps/9-2-2",
+            "image": "./images/steps/9-2-2.webp",
             "legend": "Self はこのグラフを実行している敵です。第6章の弾を消す処理と、ここで敵を消す処理は別々に動きます。",
             "width": 516,
             "height": 224
           },
           {
             "text": "コンパイルしてレベルに置き、カプセルの底を床に合わせます。箱と球に一発ずつ撃って比べます。確認後は箱を退け、敵を岩の奥に置いて保存します。",
-            "image": "steps/9-2-3",
+            "image": "./images/steps/9-2-3.webp",
             "legend": "右側の白い球が敵です。追跡を加える前に、静止した敵で命中を確かめます。",
             "width": 970,
             "height": 552
@@ -965,6 +974,7 @@
     "id": 10,
     "name": "経路探索と追跡",
     "title": "岩を避けながらプレイヤーを追う敵を作る",
+    "cover": "./images/chapters/10.webp",
     "coverAlt": "球の敵が、岩を回り込む経路をたどってプレイヤーを追いかけます。",
     "kind": "chase",
     "intro": "敵がプレイヤーを追うには、歩ける範囲と移動先の両方が必要です。Nav Mesh で岩の両側に通れる経路を用意し、AI MoveTo でプレイヤーを移動先に指定します。プレイヤーが動くと、敵はその位置に向かって進みます。",
@@ -976,27 +986,27 @@
         "steps": [
           {
             "text": "「アクタを配置」で Nav Mesh Bounds Volume を検索してレベルに置きます。中庭の床と岩の左右、敵とプレイヤーの開始位置をまとめて囲むように拡大します。",
-            "image": "steps/10-1-1",
+            "image": "./images/steps/10-1-1.webp",
             "legend": "右上で NavMeshBoundsVolume が選択されています。中庭を囲むように各軸を広げます。",
             "width": 1240,
             "height": 492
           },
           {
             "text": "ビューポートをクリックして P を押します。敵の足元からプレイヤーの位置まで、岩の左右それぞれに緑の領域が続いていることを確認します。途中で切れていたら、岩を動かして通路を広げます。",
-            "image": "steps/10-1-2",
+            "image": "./images/steps/10-1-2.webp",
             "legend": "上空から緑の範囲を表示した状態です。岩の両側の通路をたどります。",
             "width": 970,
             "height": 552
           },
           {
             "text": "敵の真下だけ緑の表示が抜ける場合は、BP_Chaser の表示用の Static Mesh を選び、Can Ever Affect Navigation をオフにします。第1章で配置した岩と木の幹には当たり判定を残し、敵がその周囲を通るようにします。",
-            "image": "steps/10-1-3",
+            "image": "./images/steps/10-1-3.webp",
             "legend": "第1章で岩の輪郭に沿って表示した緑の線は当たり判定です。ここで床を覆う緑の面は、敵が歩ける範囲を示します。",
             "width": 496,
             "height": 256
           }
         ],
-        "image": "nav",
+        "image": "./images/nav.webp",
         "legend": "緑の部分が経路の候補です。壁と建物の周囲には緑がない帯ができ、壁の向こうへは開口部を通って移動します。",
         "width": 838,
         "height": 526
@@ -1007,20 +1017,20 @@
         "steps": [
           {
             "text": "イベントグラフで Event BeginPlay から AI MoveTo を追加します。Pawn に Self、Target Actor に Get Player Character の戻り値をつなぎ、Player Index は0にします。",
-            "image": "steps/10-2-1",
+            "image": "./images/steps/10-2-1.webp",
             "legend": "Pawn に Self を渡した段階です。次に空いている Target Actor をつなぎます。",
             "width": 612,
             "height": 292
           },
           {
             "text": "Acceptance Radius を5にしてプレイします。岩の向こう側で横に移動し、敵がこちらへ進路を変える様子を確認します。Target Actor にプレイヤーを指定しているので、追跡中に目標の位置も更新されます。",
-            "image": "steps/10-2-2",
+            "image": "./images/steps/10-2-2.webp",
             "legend": "下部の Acceptance Radius を5にした例です。上の二本の青い線も確認します。",
             "width": 370,
             "height": 278
           }
         ],
-        "image": "move",
+        "image": "./images/move.webp",
         "legend": "白い線は移動を開始するタイミングを示します。青い線のうち、Pawn は移動する敵、Target Actor は追跡するプレイヤーです。",
         "width": 688,
         "height": 300
@@ -1031,21 +1041,21 @@
         "steps": [
           {
             "text": "カスタムイベントを追加して Chase と名付け、AI MoveTo の実行入力をこのイベントからつなぎ直します。BeginPlay からは Chase を呼びます。",
-            "image": "steps/10-3-1",
+            "image": "./images/steps/10-3-1.webp",
             "legend": "赤いカスタムイベントから移動を開始します。録画の chaseplayer が教材の Chase です。",
             "width": 720,
             "height": 416
           },
           {
             "text": "On Success と On Fail にそれぞれ Delay をつなぎます。成功時は0.3秒後、失敗時は1秒後に Chase を呼びます。経路が見つからないときは再試行の間隔を長くし、同じ移動命令の連続実行を抑えます。",
-            "image": "steps/10-3-2",
+            "image": "./images/steps/10-3-2.webp",
             "legend": "On Success の先にある Delay です。録画の0.2秒を成功時0.3秒、失敗時1秒に変えます。",
             "width": 432,
             "height": 194
           },
           {
             "text": "岩の片側の通路を塞ぎ、敵がもう一方から回り込むことを確認します。敵が止まったままなら、On Fail と Delay の間に Print String を入れ、「移動失敗」と表示して原因を調べます。",
-            "image": "steps/10-3-3",
+            "image": "./images/steps/10-3-3.webp",
             "legend": "上から見た分岐です。一方の通路を塞ぐ前に、緑の床が別の通路へ続くか調べます。",
             "width": 970,
             "height": 552
@@ -1060,6 +1070,7 @@
     "id": 11,
     "name": "発射音と命中音",
     "title": "発射音と命中音を別々に鳴らす",
+    "cover": "./images/chapters/11.webp",
     "coverAlt": "手元で鳴る発射音と敵の位置で鳴る命中音を、色の違う波で示しています。",
     "kind": "sound",
     "intro": "弾が発射口に現れた瞬間に発射音を鳴らし、敵がダメージ通知を受け取った瞬間に命中音を鳴らします。例えば、毎秒10 mの弾が15 m先で静止している敵に当たると、発射音の約1.5秒後に命中音が聞こえます。",
@@ -1071,14 +1082,14 @@
         "steps": [
           {
             "text": "発射には短い風切り音、命中には立ち上がりが鋭い衝突音を割り当てます。どちらもループがオフで、一度の再生で終わることを確認します。",
-            "image": "steps/11-1-1",
+            "image": "./images/steps/11-1-1.webp",
             "legend": "検索欄には現在のフォルダー名が出ます。画面例の VFX_Niagara から音素材のフォルダーに切り替え、Sound Wave に絞ります。",
             "width": 526,
             "height": 102
           },
           {
             "text": "この後、発射用と命中用に Play Sound at Location を一つずつ置きます。各ノードの Sound 欄に選んだ Sound Wave を直接指定します。Location には、音を鳴らす場所をワールド座標で渡します。",
-            "image": "steps/11-1-2",
+            "image": "./images/steps/11-1-2.webp",
             "legend": "手元を離れる瞬間と、標的に届く瞬間に、それぞれ異なる音を割り当てます。",
             "width": 970,
             "height": 552
@@ -1091,14 +1102,14 @@
         "steps": [
           {
             "text": "BP_ThirdPersonCharacter で「生成成功」の Print String を Play Sound at Location に置き換えます。Is Valid の成功側だけに接続し、Sound に発射用の Sound Wave を選びます。",
-            "image": "steps/11-2-1",
+            "image": "./images/steps/11-2-1.webp",
             "legend": "生成した弾を Return Value から Is Valid に渡し、成功時に発射音を鳴らします。",
             "width": 368,
             "height": 228
           },
           {
             "text": "Muzzle から Get World Location を作り、Return Value を再生ノードの Location につなぎます。Volume Multiplier はまず0.6にします。Is Not Valid 側には「生成失敗」の表示を残します。",
-            "image": "steps/11-2-2",
+            "image": "./images/steps/11-2-2.webp",
             "legend": "発射音を鳴らす位置は、炎が飛び始める瞬間の Muzzle の位置です。",
             "width": 414,
             "height": 334
@@ -1112,21 +1123,21 @@
         "steps": [
           {
             "text": "BP_Chaser で Alt キーを押しながら Event AnyDamage の白い実行ピンをクリックし、Destroy Actor への接続を外します。同じピンから Play Sound at Location を追加し、Sound に命中用の Sound Wave を指定します。",
-            "image": "steps/11-3-1",
+            "image": "./images/steps/11-3-1.webp",
             "legend": "左の白い実行ピンから再生ノードを検索します。右の Destroy Actor は残しておきます。",
             "width": 634,
             "height": 214
           },
           {
             "text": "Get Actor Location（Self）の Return Value を Location へつなぎます。再生ノードの白い出力から Destroy Actor へつなぎ直します。敵が消えても、音は再生を始めた地点で最後まで鳴ります。",
-            "image": "steps/11-3-2",
+            "image": "./images/steps/11-3-2.webp",
             "legend": "Get Actor Location の黄色い出力を使います。敵のグラフで Self を指定すれば敵の位置になります。",
             "width": 272,
             "height": 114
           },
           {
             "text": "コンパイルして保存し、近距離と遠距離で撃ちます。着弾までの間隔を聞き比べ、発射音が長く残って命中音を隠す場合は発射側の音量を下げます。",
-            "image": "steps/11-3-3",
+            "image": "./images/steps/11-3-3.webp",
             "legend": "標的から離れて撃ち、炎の飛行時間と二つの音の間隔を比べます。",
             "width": 970,
             "height": 552
@@ -1142,6 +1153,7 @@
     "id": 12,
     "name": "戦闘の調整",
     "title": "照準のずれと命中までの時間を確かめる",
+    "cover": "./images/chapters/12.webp",
     "coverAlt": "照準を敵に合わせ、発射から命中までの時間を確かめます。",
     "kind": "sound",
     "intro": "画面中央に照準を置き、狙った位置と実際に弾が飛ぶ方向を比べます。次に、発射音から命中音までの間隔を手がかりに、敵の速さや岩の幅を変えたときの当てやすさを調べます。",
@@ -1153,28 +1165,28 @@
         "steps": [
           {
             "text": "コンテンツドロワーの「ユーザーインターフェース」からウィジェットブループリントを作成し、User Widget を親に WBP_Aim と名付けます。デザイナーで Canvas Panel を追加し、その中に Image を一つ置きます。",
-            "image": "steps/12-1-1",
+            "image": "./images/steps/12-1-1.webp",
             "legend": "デザイナーの左側から部品を選びます。階層で Canvas Panel の下に Image を置きます。",
             "width": 1240,
             "height": 554
           },
           {
             "text": "Image のアンカーを中央、位置を X 0、Y 0、Alignment を両方0.5、サイズを6 × 6にします。色は背景と区別できる黄色にし、Visibility を Hit Test Invisible 相当の「ヒットテスト不可」にします。",
-            "image": "steps/12-1-2",
+            "image": "./images/steps/12-1-2.webp",
             "legend": "中央アンカーと Alignment の 0.5 を確認します。照準用の Image では位置を両軸とも0、サイズを6にします。",
             "width": 388,
             "height": 304
           },
           {
             "text": "プレイヤーの Event BeginPlay から Create Widget で WBP_Aim を作り、Return Value を Add to Viewport の Target に接続します。既存の開始処理があれば Sequence で実行先を分けます。",
-            "image": "steps/12-1-3",
+            "image": "./images/steps/12-1-3.webp",
             "legend": "中央の生成ノードから右へ延びる青い線が、表示するウィジェットを渡します。",
             "width": 654,
             "height": 214
           },
           {
             "text": "カメラだけを回して敵に黄色い点を重ね、体が横を向いたまま一発撃ちます。次に、敵を画面の中央に捉えたまま W で一歩進み、体を敵に向けて撃ちます。二発の進む方向を比べます。",
-            "image": "steps/12-1-4",
+            "image": "./images/steps/12-1-4.webp",
             "legend": "カメラの中心を固定し、キャラクターが横を向いたときの弾道を観察します。",
             "width": 968,
             "height": 552
@@ -1203,7 +1215,7 @@
             "敵が歩ける側を選び直します。到着後に離れても再び追跡します。"
           ]
         ],
-        "image": "steps/12-2-0",
+        "image": "./images/steps/12-2-0.webp",
         "legend": "同じ立ち位置から撃ち始めるために、床の継ぎ目を目印にします。",
         "width": 970,
         "height": 552
@@ -1214,21 +1226,21 @@
         "steps": [
           {
             "text": "敵の Max Walk Speed を200から400に上げます。敵が毎秒4 mで近づくと、弾との距離は毎秒14 m縮まります。12 m先の敵に当たるまでの時間は、計算上は約0.86秒です。実際の時間は敵の加速や発射口の位置、当たり判定の大きさによって変わります。",
-            "image": "steps/12-3-1",
+            "image": "./images/steps/12-3-1.webp",
             "legend": "敵の開始位置を毎回そろえます。岩を回り込むと直進時より移動距離が長くなるので、まず障害物のない場所で試します。",
             "width": 626,
             "height": 350
           },
           {
             "text": "Max Walk Speed を200に戻し、今度は岩の幅だけを変えます。敵が岩の陰から現れてから撃つまでの時間と、撃ってから当たるまでの時間を分けて比べます。",
-            "image": "steps/12-3-2",
+            "image": "./images/steps/12-3-2.webp",
             "legend": "緑の床が岩の縁まで広がっています。岩を広げた後も敵が通れるか確認します。",
             "width": 970,
             "height": 552
           },
           {
             "text": "遊びやすかった配置と速度に調整し、「すべて保存」を実行します。もう一度プレイして、岩の脇から敵を狙える範囲と、発射から命中までの時間を確かめます。",
-            "image": "steps/12-3-3",
+            "image": "./images/steps/12-3-3.webp",
             "legend": "コンテンツドロワーの「すべて保存」でレベルと変更したアセットを保存します。",
             "width": 352,
             "height": 70

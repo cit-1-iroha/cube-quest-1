@@ -1,6 +1,5 @@
 <script setup>
 import { Expand } from "@lucide/vue";
-import { images } from "./images";
 
 defineProps({ shot: { type: Object, required: true } });
 defineEmits(["expand"]);
@@ -14,7 +13,7 @@ defineEmits(["expand"]);
       @click="$emit('expand', shot)"
     >
       <img
-        :src="images[shot.image]"
+        :src="shot.image"
         :alt="shot.legend"
         :width="shot.width"
         :height="shot.height"

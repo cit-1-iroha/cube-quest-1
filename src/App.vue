@@ -22,11 +22,9 @@ import Blueprint from "./Blueprint.vue";
 import { graphs } from "./blueprints";
 import ScreenShot from "./ScreenShot.vue";
 import lessons from "./lessons.json";
-import { images } from "./images";
 import { parseRoute } from "./state";
 
 const title = "Unreal Engine 5 で作る魔法アクション";
-const cover = (id) => images["chapters/" + id];
 const chapter = ref(parseRoute(location.hash, lessons));
 const lesson = computed(() => lessons[chapter.value - 1]);
 const groups = {
@@ -122,7 +120,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="chapters" aria-label="章一覧" role="navigation">
         <a v-for="item in lessons" :key="item.id" :href="'#mission-' + item.id">
-          <img :src="cover(item.id)" alt="" width="1440" height="600" />
+          <img :src="item.cover" alt="" width="1440" height="600" />
           <span>第{{ item.id }}章<ArrowRight :size="16" /></span>
           <h2>{{ item.title }}</h2>
         </a>
@@ -136,7 +134,7 @@ onBeforeUnmount(() => {
         <h1>{{ lesson.title }}</h1>
         <img
           class="cover"
-          :src="cover(chapter)"
+          :src="lesson.cover"
           :alt="lesson.coverAlt"
           width="1440"
           height="600"
@@ -244,7 +242,7 @@ onBeforeUnmount(() => {
               <span>{{ lessonLink.id }}</span>
               {{ lessonLink.name }}
               <img
-                :src="cover(lessonLink.id)"
+                :src="lessonLink.cover"
                 alt=""
                 width="1440"
                 height="600"
@@ -304,7 +302,7 @@ onBeforeUnmount(() => {
         <figcaption>{{ graphs[expanded.graph].caption }}</figcaption>
       </figure>
       <figure v-else-if="expanded" @click="preview.close()">
-        <img :src="images[expanded.image]" :alt="expanded.legend" />
+        <img :src="expanded.image" :alt="expanded.legend" />
         <figcaption>{{ expanded.legend }}</figcaption>
       </figure>
     </dialog>

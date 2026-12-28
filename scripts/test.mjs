@@ -37,28 +37,30 @@ test("各章の本文、図、確認方法と画面例がそろっている", ()
   });
 });
 test("各章に専用の章扉イラストがある", () => {
-  const covers = lessons.map(({ id }) => {
-    const data = readFileSync(`src/assets/chapters/${id}.webp`);
+  const covers = [];
+  for (const { id, cover } of lessons) {
+    assert.equal(cover, `./images/chapters/${id}.webp`);
+    const data = readFileSync("public/" + cover);
     assert.equal(data.toString("ascii", 8, 12), "WEBP");
-    return data.toString("base64");
-  });
-  assert.equal(new Set(covers).size, lessons.length);
+    assert.ok(!covers.some((other) => data.equals(other)), cover);
+    covers.push(data);
+  }
 });
 test("すべての手順と表だけの節に、説明付きの画面例がある", () => {
-  const files = new Set(readdirSync("src/assets/steps"));
+  const files = new Set(readdirSync("public/images/steps"));
   for (const section of lessons.flatMap((lesson) => lesson.sections)) {
     const steps = section.steps ?? [];
     assert.ok(steps.length || section.image, section.heading);
     for (const step of steps) assert.ok(step.text.trim());
     for (const shot of section.image ? [...steps, section] : steps) {
       assert.ok(shot.image && shot.legend.trim(), section.heading);
-      const file = shot.image + ".webp";
-      const data = readFileSync("src/assets/" + file);
+      const file = shot.image;
+      assert.match(file, /^\.\/images\/(?:steps\/)?[\w-]+\.webp$/);
+      const data = readFileSync("public/" + file);
       assert.equal(data.toString("ascii", 8, 12), "WEBP", file);
       assert.ok(shot.width > 0 && shot.height > 0, file);
-      if (file.startsWith("steps/"))
-        assert.ok(files.delete(file.slice(6)), file);
-      else assert.ok(read("images.js").includes(file), file);
+      if (file.startsWith("./images/steps/"))
+        assert.ok(files.delete(file.split("/").pop()), file);
     }
   }
   assert.deepEqual([...files], []);
