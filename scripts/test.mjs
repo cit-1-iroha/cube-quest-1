@@ -40,14 +40,14 @@ test("各章に専用の章扉イラストがある", () => {
   const covers = [];
   for (const { id, cover } of lessons) {
     assert.equal(cover, `./images/chapters/${id}.webp`);
-    const data = readFileSync("public/" + cover);
+    const data = readFileSync("docs/" + cover);
     assert.equal(data.toString("ascii", 8, 12), "WEBP");
     assert.ok(!covers.some((other) => data.equals(other)), cover);
     covers.push(data);
   }
 });
 test("すべての手順と表だけの節に、説明付きの画面例がある", () => {
-  const files = new Set(readdirSync("public/images/steps"));
+  const files = new Set(readdirSync("docs/images/steps"));
   for (const section of lessons.flatMap((lesson) => lesson.sections)) {
     const steps = section.steps ?? [];
     assert.ok(steps.length || section.image, section.heading);
@@ -56,7 +56,7 @@ test("すべての手順と表だけの節に、説明付きの画面例があ�
       assert.ok(shot.image && shot.legend.trim(), section.heading);
       const file = shot.image;
       assert.match(file, /^\.\/images\/(?:steps\/)?[\w-]+\.webp$/);
-      const data = readFileSync("public/" + file);
+      const data = readFileSync("docs/" + file);
       assert.equal(data.toString("ascii", 8, 12), "WEBP", file);
       assert.ok(shot.width > 0 && shot.height > 0, file);
       if (file.startsWith("./images/steps/"))

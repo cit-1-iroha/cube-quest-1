@@ -3,6 +3,10 @@ import vue from "@vitejs/plugin-vue";
 
 export default defineConfig({
   base: "./",
+  publicDir: false,
+  resolve: {
+    alias: [{ find: /^\/images\//, replacement: "/docs/images/" }],
+  },
   plugins: [
     vue(),
     {
@@ -19,7 +23,8 @@ export default defineConfig({
   json: { stringify: false },
   build: {
     outDir: "docs",
-    emptyOutDir: true,
+    // docs/images は開発時と公開時に共用する画像の保存先です。
+    emptyOutDir: false,
     assetsInlineLimit: 0,
     cssCodeSplit: false,
     modulePreload: false,

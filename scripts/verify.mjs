@@ -24,10 +24,7 @@ for (const section of lessons.flatMap((lesson) => lesson.sections)) {
 for (const asset of assets) assert.ok(app.includes(asset), asset);
 assets.add("./images/favicon.svg");
 for (const asset of assets) {
-  assert.ok(
-    readFileSync("docs/" + asset).equals(readFileSync("public/" + asset)),
-    asset,
-  );
+  assert.ok(existsSync("docs/" + asset), asset);
 }
 assert.ok(html.includes("ゲーム制作ノート"));
 assert.ok(existsSync("docs/.nojekyll"));
